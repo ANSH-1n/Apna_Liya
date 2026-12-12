@@ -26,6 +26,10 @@ export const metadata: Metadata = {
   description:
     'SniperCoders helps businesses grow with social media marketing, professional video editing, website design and development, AI-powered videos, SEO, Google Business Profile optimization, Meta Ads, Google Ads, and website management.',
 
+  other: {
+    'google-adsense-account': 'ca-pub-3149354088075131',
+  },
+
   robots: {
     index: true,
     follow: true,
