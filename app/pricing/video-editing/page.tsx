@@ -23,6 +23,9 @@
 import PricingExperience from '../_components/PricingExperience'
 import { getPricingMetadata, pricingPages } from '../pricing-data'
 import type { Metadata } from 'next'
+import RelatedArticles from '@/components/blog/RelatedArticles'
+
+export const dynamic = 'force-dynamic'
 
 const page = pricingPages['video-editing']
 
@@ -67,5 +70,5 @@ export const metadata: Metadata = {
 }
 
 export default function VideoEditingPricingPage() {
-  return <PricingExperience page={page} />
+  return <><PricingExperience page={page} /><RelatedArticles heading="Articles about video editing and short-form content" terms={['video editing', 'Reels editing', 'YouTube Shorts', 'short-form video']} /></>
 }

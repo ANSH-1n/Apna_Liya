@@ -3,12 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
     "test": "jest",
+    "test:blog": "node --experimental-strip-types scripts/test-blog.mjs",
+    "test:blog:protection": "node scripts/test-blog-protection.mjs",
     "check:seo": "node --experimental-strip-types scripts/check-pages.ts"
   },
   "dependencies": {
@@ -36,6 +41,7 @@
     "react-icons": "^5.5.0",
     "react-just-parallax": "^3.1.16",
     "react-toastify": "^11.0.5",
+    "sanitize-html": "^2.18.2",
     "three": "^0.176.0"
   },
   "devDependencies": {

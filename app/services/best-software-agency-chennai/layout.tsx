@@ -16,9 +16,6 @@ export const metadata: Metadata = {
     'website development t nagar anna nagar',
     'best software company tamil nadu',
   ],
-  alternates: {
-    canonical: 'https://snipercoders.in/services/best-software-agency-chennai',
-  },
   openGraph: {
     title: 'Best Software Agency in Chennai | SniperCoders',
     description: 'Websites, apps & Tamil SEO for Chennai automotive, IT & retail businesses. Serving OMR, T. Nagar, Ambattur & all Chennai.',

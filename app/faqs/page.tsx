@@ -232,7 +232,7 @@ export default function FAQsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <main className="min-h-screen overflow-hidden bg-[#05070d] text-white">
+      <div className="min-h-screen overflow-hidden bg-[#05070d] text-white">
         {/* ✅ AI-FRIENDLY HERO SECTION */}
         <section className="relative isolate px-4 pb-14 pt-24 sm:px-6 lg:px-8 lg:pt-28">
           <div className="absolute inset-0 -z-10 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:56px_56px]" />
@@ -306,7 +306,7 @@ export default function FAQsPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
       <Footer />
     </>
   );

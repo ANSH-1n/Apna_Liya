@@ -16,9 +16,6 @@ export const metadata: Metadata = {
     'best software company srinagar',
     'kashmir hotel website development',
   ],
-  alternates: {
-    canonical: 'https://snipercoders.in/services/best-software-agency-kashmir',
-  },
   openGraph: {
     title: 'Best Software Agency in Kashmir | SniperCoders',
     description: 'Houseboat portals, handicraft eCommerce & global tourism SEO for Kashmir businesses. Reach international customers.',

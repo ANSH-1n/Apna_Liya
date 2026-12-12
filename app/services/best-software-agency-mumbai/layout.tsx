@@ -16,9 +16,6 @@ export const metadata: Metadata = {
     'website development bandra andheri bkc lower parel',
     'best software agency thane navi mumbai',
   ],
-  alternates: {
-    canonical: 'https://snipercoders.in/services/best-software-agency-mumbai',
-  },
   openGraph: {
     title: 'Best Software Agency in Mumbai | SniperCoders',
     description: 'Premium websites, fintech apps & digital marketing for Mumbai businesses. Serving Bandra, BKC, Andheri, Lower Parel & all MMR.',

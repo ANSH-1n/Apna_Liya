@@ -2,8 +2,13 @@ import Footer from '@/components/Footer';
 import { ArrowRight, Globe2, LayoutDashboard, MonitorSmartphone, Search, ShoppingBag, Zap } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { canonicalUrl } from '@/lib/canonical';
+import RelatedArticles from '@/components/blog/RelatedArticles';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
+  alternates: { canonical: canonicalUrl('/services/web-development') },
   title: { absolute: 'Website Development Services & Pricing | SniperCoders' },
   description:
     'Website development for business websites, landing pages, portfolios, and eCommerce stores. Compare project scope, India pricing, and delivery timelines with SniperCoders.',
@@ -29,7 +34,7 @@ const process = [
 export default function WebDevelopmentPage() {
   return (
     <>
-      <main className="min-h-screen overflow-hidden bg-[#05070d] text-white">
+      <div className="min-h-screen overflow-hidden bg-[#05070d] text-white">
         <section className="relative isolate px-4 pb-14 pt-24 sm:px-6 lg:px-8 lg:pt-28">
           <div className="absolute inset-0 -z-10 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:56px_56px]" />
           <div className="absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(ellipse_at_top,rgba(34,211,238,0.22),transparent_58%)]" />
@@ -140,7 +145,8 @@ export default function WebDevelopmentPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
+      <RelatedArticles heading="Guides to websites and web development" terms={['website development', 'web development', 'business website', 'landing page', 'eCommerce']} />
       <Footer />
     </>
   );

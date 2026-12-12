@@ -4,9 +4,11 @@ import { ArrowRight, CheckCircle2, Clapperboard, Lightbulb, MessageCircle, Targe
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { canonicalUrl } from '@/lib/canonical';
 
 // ✅ Metadata for AI discovery
 export const metadata: Metadata = {
+  alternates: { canonical: canonicalUrl('/about') },
   title: 'About SniperCoders | Creative Growth Agency in Bangalore',
   description: 'SniperCoders is a creative growth agency in Bangalore, India. We provide video editing, social media marketing, and ad creative services for founders, creators, and agencies.',
   keywords: [
@@ -118,7 +120,7 @@ function SectionHeader({
 export default function AboutPage() {
   return (
     <>
-      <main className="min-h-screen overflow-hidden bg-[#05070d] text-white">
+      <div className="min-h-screen overflow-hidden bg-[#05070d] text-white">
         {/* ✅ AI-FRIENDLY HERO SECTION */}
         <section className="relative isolate px-4 pb-16 pt-24 sm:px-6 lg:px-8">
           <div className="absolute inset-0 -z-10 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:56px_56px]" />
@@ -324,7 +326,7 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
       <Footer />
     </>
   );

@@ -16,9 +16,6 @@ export const metadata: Metadata = {
     'ai automation agency delhi ncr',
     'best software agency delhi ncr',
   ],
-  alternates: {
-    canonical: 'https://snipercoders.in/services/best-software-agency-delhi',
-  },
   openGraph: {
     title: 'Best Software Agency in Delhi | SniperCoders',
     description: 'Video editing, digital marketing, websites, apps, custom software, and AI automation for Delhi NCR businesses.',

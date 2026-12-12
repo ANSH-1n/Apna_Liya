@@ -24,6 +24,9 @@
 import PricingExperience from '../_components/PricingExperience'
 import { getPricingMetadata, pricingPages } from '../pricing-data'
 import type { Metadata } from 'next'
+import RelatedArticles from '@/components/blog/RelatedArticles'
+
+export const dynamic = 'force-dynamic'
 
 const page = pricingPages['web-development']
 
@@ -57,5 +60,5 @@ export const metadata: Metadata = {
 }
 
 export default function WebDevelopmentPricingPage() {
-  return <PricingExperience page={page} />
+  return <><PricingExperience page={page} /><RelatedArticles heading="Articles about website planning and development" terms={['website development', 'web development', 'business website', 'eCommerce website']} /></>
 }

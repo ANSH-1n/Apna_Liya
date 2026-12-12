@@ -15,9 +15,6 @@ export const metadata: Metadata = {
     'software company jammu kashmir',
     'best IT company udhampur jk',
   ],
-  alternates: {
-    canonical: 'https://snipercoders.in/services/best-software-agency-udhampur',
-  },
   openGraph: {
     title: 'Best Software Agency in Udhampur | SniperCoders',
     description: 'Professional websites, mobile apps & digital marketing for Udhampur businesses. Fast delivery. Affordable pricing.',

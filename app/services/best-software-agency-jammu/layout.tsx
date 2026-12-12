@@ -16,9 +16,6 @@ export const metadata: Metadata = {
     'vaishno devi tour operator website',
     'software company jammu',
   ],
-  alternates: {
-    canonical: 'https://snipercoders.in/services/best-software-agency-jammu',
-  },
   openGraph: {
     title: 'Best Software Agency in Jammu | SniperCoders',
     description: 'Websites, apps & digital marketing for Jammu hotels, yatra operators, restaurants & businesses. Get found on Google.',

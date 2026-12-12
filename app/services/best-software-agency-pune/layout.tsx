@@ -16,9 +16,6 @@ export const metadata: Metadata = {
     'marathi seo digital marketing pune',
     'website development baner kharadi viman nagar',
   ],
-  alternates: {
-    canonical: 'https://snipercoders.in/services/best-software-agency-pune',
-  },
   openGraph: {
     title: 'Best Software Agency in Pune | SniperCoders',
     description: 'Websites, apps & Marathi SEO for Pune startups, manufacturers & colleges. Serving Hinjawadi, Baner, Kharadi & all Pune.',

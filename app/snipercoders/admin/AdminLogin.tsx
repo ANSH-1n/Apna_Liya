@@ -31,7 +31,7 @@ export default function AdminLogin() {
   }
 
   return (
-    <main className="min-h-screen bg-[#05070d] px-4 py-20 text-white sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#05070d] px-4 py-20 text-white sm:px-6 lg:px-8">
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:56px_56px]" />
       <div className="mx-auto flex min-h-[70vh] max-w-md items-center">
         <form onSubmit={handleSubmit} className="w-full rounded-2xl border border-white/10 bg-slate-950/90 p-6 shadow-2xl shadow-cyan-950/20">
@@ -68,6 +68,6 @@ export default function AdminLogin() {
           </button>
         </form>
       </div>
-    </main>
+    </div>
   )
 }

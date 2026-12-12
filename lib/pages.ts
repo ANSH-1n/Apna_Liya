@@ -1,5 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { seoPageIndex } from '@/lib/seo-cluster';
+import { SITE_URL } from './site';
+
+export { SITE_URL };
 
 export type Cluster = 'home' | 'pillar' | 'hub' | 'area' | 'industry' | 'service' | 'guide' | 'static';
 export interface PageEntry {
@@ -11,8 +14,6 @@ export interface PageEntry {
   indexable: boolean;
   priority?: number;
 }
-
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.snipercoders.in').replace(/\/$/, '');
 
 // Only verified, live pages are listed. Proposed Bangalore cluster pages stay out of
 // the sitemap until their evidence and unique-content quality gates pass.

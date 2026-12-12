@@ -8,7 +8,44 @@ import { ThemeProvider } from '../context/ThemeContext';
 import OpenAIAdsTracking from '../components/OpenAIAdsTracking';
 import Navbar from '../components/Navbar';
 import { ToastContainer } from 'react-toastify';
+import { CANONICAL_ORIGIN } from '@/lib/canonical';
 import 'react-toastify/dist/ReactToastify.css';
+
+const siteUrl = 'https://www.snipercoders.in/';
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${siteUrl}#organization`,
+      name: 'SniperCoders',
+      url: siteUrl,
+      email: 'snipercoders25@gmail.com',
+      telephone: '+91 70063 77796',
+      description:
+        'SniperCoders is a digital growth and technology agency providing website development, software and application development, social media marketing, video editing, AI-powered content solutions, paid advertising, SEO and Google Business Profile optimization.',
+      logo: {
+        '@type': 'ImageObject',
+        url: `${siteUrl}images/logo_sniper.ico`,
+      },
+      sameAs: [
+        'https://www.instagram.com/snipercoders',
+        'https://www.facebook.com/people/SniperCoders/61575285866173/',
+        'https://www.youtube.com/@snipercoders',
+      ],
+      mainEntityOfPage: { '@id': `${siteUrl}#website` },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}#website`,
+      name: 'SniperCoders',
+      url: siteUrl,
+      publisher: { '@id': `${siteUrl}#organization` },
+    },
+  ],
+};
+
+const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -16,7 +53,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.snipercoders.in'),
+  metadataBase: new URL(CANONICAL_ORIGIN),
 
   title: {
     default: 'SniperCoders - Creative Growth Agency for Modern Brands',
@@ -62,10 +99,10 @@ export const metadata: Metadata = {
     siteName: 'SniperCoders',
     images: [
       {
-        url: '/images/logo_sniper.ico',
-        width: 800,
-        height: 600,
-        alt: 'SniperCoders logo',
+        url: 'https://www.snipercoders.in/images/snipercoders-og-image.webp',
+        width: 1200,
+        height: 630,
+        alt: 'SniperCoders — Creative Growth. Powerful Technology.',
       },
     ],
   },
@@ -75,6 +112,12 @@ export const metadata: Metadata = {
     title: 'SniperCoders - Creative Growth Agency',
     description:
       'Social media marketing, video editing, website development, AI videos, and digital growth solutions for businesses.',
+    images: [
+      {
+        url: 'https://www.snipercoders.in/images/snipercoders-og-image.webp',
+        alt: 'SniperCoders — Creative Growth. Powerful Technology.',
+      },
+    ],
   },
 
   icons: {
@@ -98,6 +141,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <script
+          id="snipercoders-structured-data"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: structuredDataJson }}
+        />
         <Script
           id="google-adsense-account"
           async

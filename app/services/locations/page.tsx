@@ -2,8 +2,10 @@
 
 import Link from 'next/link'
 import { Metadata } from 'next'
+import { canonicalUrl } from '@/lib/canonical'
 
 export const metadata: Metadata = {
+  alternates: { canonical: canonicalUrl('/services/locations') },
   title: 'Best Software Agency Near You | SniperCoders Locations',
   description:
     'SniperCoders works with founders and businesses across India — from Bangalore and Delhi to Chandigarh, Chennai, Hyderabad, Mumbai, Pune, and the Jammu & Kashmir region. Find the software, web, and growth team nearest you.',
@@ -20,7 +22,7 @@ const locations: LocationEntry[] = [
     city: 'Bangalore',
     slug: 'best-software-agency-bangalore',
     blurb:
-      "India's startup capital moves fast — our Bangalore clients are mostly SaaS founders and early-stage teams who need a web presence and product build that keeps pace with funding rounds and investor demos.",
+      'Explore social media planning and content support shaped around the goals of Bangalore businesses.',
   },
   {
     city: 'Chandigarh',
@@ -86,7 +88,7 @@ const locations: LocationEntry[] = [
 
 export default function LocationsPage() {
   return (
-    <main className="min-h-screen bg-[#05070d] text-white pt-32 pb-20">
+    <div className="min-h-screen bg-[#05070d] text-white pt-32 pb-20">
       <div className="container mx-auto px-6 max-w-5xl">
         <h1 className="text-4xl md:text-5xl font-extrabold mb-6">
           <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-300 to-fuchsia-400">
@@ -101,20 +103,17 @@ export default function LocationsPage() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {locations.map((loc) => (
-            <Link
-              key={loc.slug}
-              href={`/services/${loc.slug}`}
-              className="block p-6 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 hover:border-cyan-300/40 transition-all"
-            >
-              <h2 className="text-xl font-semibold text-cyan-300 mb-2">
-                Software Agency in {loc.city}
-              </h2>
-              <p className="text-gray-300 text-sm leading-relaxed">{loc.blurb}</p>
-            </Link>
-          ))}
+          {locations.map((loc) => {
+            const card = <><h2 className="text-xl font-semibold text-cyan-300 mb-2">{loc.city === 'Bangalore' ? 'Social Media Marketing in Bangalore' : `Software Agency in ${loc.city}`}</h2><p className="text-gray-300 text-sm leading-relaxed">{loc.blurb}</p></>
+            const className = 'block p-6 rounded-xl border border-white/10 bg-white/5'
+            return loc.city === 'Bangalore' ? (
+              <Link key={loc.slug} href="/social-media-marketing-agency-bangalore" className={`${className} hover:bg-white/10 hover:border-cyan-300/40 transition-all`}>{card}</Link>
+            ) : (
+              <article key={loc.slug} className={className}>{card}</article>
+            )
+          })}
         </div>
       </div>
-    </main>
+    </div>
   )
 }

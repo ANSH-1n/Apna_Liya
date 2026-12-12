@@ -265,6 +265,8 @@
 
 import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
+import { FaFacebookF, FaInstagram, FaYoutube } from "react-icons/fa";
+import Link from "next/link";
 
 const textVariants = {
   initial: { opacity: 0, y: 20 },
@@ -301,6 +303,17 @@ export default function Footer() {
             <p className="text-gray-300 text-sm leading-relaxed mb-4">
               Creative growth agency for modern brands, helping founders, creators, startups, coaches, eCommerce teams, and agencies create sharper social content, reels, ads, and brand stories.
             </p>
+            <div className="flex items-center gap-3" aria-label="SniperCoders social media profiles">
+              <a href="https://www.instagram.com/snipercoders" target="_blank" rel="noopener noreferrer" aria-label="SniperCoders on Instagram" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[.04] text-slate-300 transition hover:border-pink-400/50 hover:bg-pink-400/10 hover:text-pink-300">
+                <FaInstagram className="h-5 w-5" aria-hidden="true" />
+              </a>
+              <a href="https://www.facebook.com/people/SniperCoders/61575285866173/" target="_blank" rel="noopener noreferrer" aria-label="SniperCoders on Facebook" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[.04] text-slate-300 transition hover:border-blue-400/50 hover:bg-blue-400/10 hover:text-blue-300">
+                <FaFacebookF className="h-5 w-5" aria-hidden="true" />
+              </a>
+              <a href="https://www.youtube.com/@snipercoders" target="_blank" rel="noopener noreferrer" aria-label="SniperCoders on YouTube" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[.04] text-slate-300 transition hover:border-red-400/50 hover:bg-red-400/10 hover:text-red-300">
+                <FaYoutube className="h-5 w-5" aria-hidden="true" />
+              </a>
+            </div>
           </motion.div>
 
           {/* Our Services */}
@@ -314,13 +327,13 @@ export default function Footer() {
                 { label: "Brand Storytelling", href: "/showcase/video-editing" },
               ].map((item, i) => (
                 <motion.li key={i} whileHover={{ x: 8 }} transition={{ duration: 0.3 }}>
-                  <a
+                  <Link
                     href={item.href}
                     className="text-gray-300 hover:text-cyan-400 transition-colors text-sm flex items-center group"
                   >
                     <ChevronRight className="w-4 h-4 mr-1 opacity-0 group-hover:opacity-100 transition-opacity" />
                     {item.label}
-                  </a>
+                  </Link>
                 </motion.li>
               ))}
             </ul>
@@ -356,13 +369,13 @@ export default function Footer() {
                 { label: "Web Development Pricing", href: "/pricing/web-development" },
               ].map((item, i) => (
                 <motion.li key={i} whileHover={{ x: 8 }} transition={{ duration: 0.3 }}>
-                  <a
+                  <Link
                     href={item.href}
                     className="text-gray-300 hover:text-cyan-400 transition-colors text-sm flex items-center group"
                   >
                     <ChevronRight className="w-4 h-4 mr-1 opacity-0 group-hover:opacity-100 transition-opacity" />
                     {item.label}
-                  </a>
+                  </Link>
                 </motion.li>
               ))}
             </ul>
@@ -374,15 +387,16 @@ export default function Footer() {
                 { label: "Privacy Policy", href: "/privacy" },
                 { label: "Refund Policy", href: "/refund" },
                 { label: "FAQs", href: "/faqs" },
+                { label: "Blog", href: "/blog" },
               ].map((item, i) => (
                 <motion.li key={i} whileHover={{ x: 8 }} transition={{ duration: 0.3 }}>
-                  <a
+                  <Link
                     href={item.href}
                     className="text-gray-300 hover:text-cyan-400 transition-colors text-sm flex items-center group"
                   >
                     <ChevronRight className="w-4 h-4 mr-1 opacity-0 group-hover:opacity-100 transition-opacity" />
                     {item.label}
-                  </a>
+                  </Link>
                 </motion.li>
               ))}
             </ul>
@@ -393,19 +407,16 @@ export default function Footer() {
             <h3 className="text-lg font-semibold mb-6 text-cyan-300">Technology Services by Location</h3>
             <ul className="space-y-3">
               {[
-                { label: "Bangalore", href: "/services/best-software-agency-bangalore" },
-                { label: "Chandigarh", href: "/services/best-software-agency-chandigarh" },
-                { label: "Chennai", href: "/services/best-software-agency-chennai" },
-                { label: "Delhi", href: "/services/best-software-agency-delhi" },
+                { label: "Social Media Marketing in Bangalore", href: "/social-media-marketing-agency-bangalore" },
               ].map((item, i) => (
                 <motion.li key={i} whileHover={{ x: 8 }} transition={{ duration: 0.3 }}>
-                  <a
+                  <Link
                     href={item.href}
                     className="text-gray-300 hover:text-cyan-400 transition-colors text-sm flex items-center group"
                   >
                     <ChevronRight className="w-4 h-4 mr-1 opacity-0 group-hover:opacity-100 transition-opacity" />
                     {item.label}
-                  </a>
+                  </Link>
                 </motion.li>
               ))}
             </ul>
@@ -416,9 +427,6 @@ export default function Footer() {
             <h3 className="text-lg font-semibold mb-6 text-cyan-300 lg:invisible lg:h-0 lg:mb-0">More Technology Locations</h3>
             <ul className="space-y-3">
               {[
-                { label: "Hyderabad", href: "/services/best-software-agency-hyderabad" },
-                { label: "Mumbai", href: "/services/best-software-agency-mumbai" },
-                { label: "Pune", href: "/services/best-software-agency-pune" },
                 { label: "All Locations →", href: "/services/locations" },
               ].map((item, i) => (
                 <motion.li key={i} whileHover={{ x: 8 }} transition={{ duration: 0.3 }}>

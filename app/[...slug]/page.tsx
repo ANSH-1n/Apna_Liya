@@ -7,7 +7,7 @@ import SeoBreadcrumbs from '@/components/SeoBreadcrumbs';
 import StickyMobileCTA from '@/components/StickyMobileCTA';
 import { seoPageByPath, seoPages } from '@/lib/seo-cluster';
 import { buildMetadata } from '@/lib/seo-metadata';
-import { articleSchema, breadcrumbs, collectionSchema, faqSchema, organization, serviceSchema } from '@/lib/schema';
+import { articleSchema, breadcrumbs, collectionSchema, faqSchema, serviceSchema } from '@/lib/schema';
 
 type Props = { params: Promise<{ slug: string[] }> };
 const pillar = '/social-media-marketing-agency-bangalore';
@@ -42,7 +42,7 @@ export default async function TopicPage({ params }: Props) {
   ];
   const faqItems = page.copy?.faqs?.map(item => ({ question: item.q, answer: item.a })) ?? defaultFaqs;
   const crumbItems = [{ name: 'Home', path: '/' }, { name: 'Bangalore', path: pillar }, ...(page.hub && page.path !== page.hub ? [{ name: page.hub.split('/').at(-1)!.replace(/-/g, ' '), path: page.hub }] : []), { name: page.copy?.title ?? page.label, path: page.path }];
-  const schemas: object[] = [organization(), breadcrumbs(crumbItems), faqSchema(faqItems)];
+  const schemas: object[] = [breadcrumbs(crumbItems), faqSchema(faqItems)];
   if (['area', 'industry', 'service'].includes(page.cluster)) schemas.push(serviceSchema(page.heading, page.description, page.path));
   if (page.cluster === 'guide') schemas.push(articleSchema({ title: page.heading, description: page.description, url: page.path, datePublished: page.updatedAt, dateModified: page.updatedAt }));
   if (isHub) schemas.push(collectionSchema(page.heading, page.path, page.related));

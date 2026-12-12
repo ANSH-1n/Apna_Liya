@@ -16,9 +16,6 @@ export const metadata: Metadata = {
     'punjabi seo digital marketing chandigarh',
     'website development panchkula mohali zirakpur',
   ],
-  alternates: {
-    canonical: 'https://snipercoders.in/services/best-software-agency-chandigarh',
-  },
   openGraph: {
     title: 'Best Software Agency in Chandigarh | SniperCoders',
     description: 'Websites, apps & Punjabi SEO for Chandigarh, Mohali & Panchkula businesses. Real estate, hospitality, education & all Tricity industries.',

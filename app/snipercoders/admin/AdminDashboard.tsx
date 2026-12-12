@@ -20,6 +20,7 @@ import {
 import type { LucideIcon } from 'lucide-react'
 import { leadPriorities, leadStatuses } from '@/lib/leads'
 import type { LeadPriority, LeadStatus, SerializedLead } from '@/lib/leads'
+import BlogsManagement from './BlogsManagement'
 
 type LeadStats = {
   totalLeads: number
@@ -101,6 +102,7 @@ const emptyFilters: Filters = {
 }
 
 export default function AdminDashboard() {
+  const [activeSection, setActiveSection] = useState<'leads' | 'blogs'>('leads')
   const [leads, setLeads] = useState<SerializedLead[]>([])
   const [stats, setStats] = useState<LeadStats>(emptyStats)
   const [selectedLead, setSelectedLead] = useState<SerializedLead | null>(null)
@@ -284,8 +286,10 @@ export default function AdminDashboard() {
     window.location.reload()
   }
 
+  if (activeSection === 'blogs') return <BlogsManagement onBack={() => setActiveSection('leads')} />
+
   return (
-    <main className="min-h-screen bg-[#05070d] px-4 py-8 text-white sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#05070d] px-4 py-8 text-white sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[96rem]">
         <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
@@ -294,6 +298,9 @@ export default function AdminDashboard() {
             <p className="mt-3 text-slate-300">Manage leads, notes, follow-ups, revenue, status history, and exports.</p>
           </div>
           <div className="relative flex flex-wrap gap-3">
+            <button onClick={() => setActiveSection('blogs')} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-cyan-300/30 bg-cyan-300/10 px-5 py-2.5 text-sm font-semibold text-cyan-100 transition hover:bg-cyan-300/20">
+              Blogs / Articles
+            </button>
             <button onClick={() => setNotificationsOpen(!notificationsOpen)} className="relative inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-cyan-300/60">
               <Bell className="h-4 w-4" />
               Alerts
@@ -472,7 +479,7 @@ export default function AdminDashboard() {
           onSetFollowUpDate={setFollowUpDate}
         />
       )}
-    </main>
+    </div>
   )
 }
 

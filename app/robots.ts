@@ -1,6 +1,6 @@
 // app/robots.ts
 import type { MetadataRoute } from 'next'
-import { SITE_URL } from '@/lib/pages'
+import { CANONICAL_ORIGIN } from '@/lib/canonical'
 
 export default function robots(): MetadataRoute.Robots {
   if (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== 'production') {
@@ -20,6 +20,6 @@ export default function robots(): MetadataRoute.Robots {
         '/*?ref=',
       ],
     },
-    sitemap: `${SITE_URL}/sitemap.xml`,
+    sitemap: `${CANONICAL_ORIGIN}/sitemap.xml`,
   }
 }

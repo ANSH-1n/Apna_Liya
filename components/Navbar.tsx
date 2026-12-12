@@ -145,6 +145,7 @@ export default function Navbar() {
     { name: 'Pricing', href: '/pricing/video-editing', hasPricingDropdown: true },
     { name: 'Growth AI', href: '/agents' },
     { name: 'Showcase', href: '/showcase' },
+    { name: 'Blog', href: '/blog' },
     { name: 'About Us', href: '/about' },
     { name: 'Contact', href: '/contact' },
   ];

@@ -21,9 +21,6 @@ export const metadata: Metadata = {
     'creative agency in hyderabad',
     'AI video creation services',
   ],
-  alternates: {
-    canonical: 'https://snipercoders.in/services/best-software-agency-hyderabad',
-  },
   openGraph: {
     title: 'Digital Marketing & Software Agency in Hyderabad | SniperCoders',
     description: 'Social media, Reels and video editing, websites, SEO, branding, and digital growth solutions for Hyderabad businesses.',

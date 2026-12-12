@@ -2,8 +2,13 @@ import Footer from '@/components/Footer';
 import { ArrowRight, BarChart3, CheckCircle2, Code2, Database, GitBranch, Lock, Workflow } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { canonicalUrl } from '@/lib/canonical';
+import RelatedArticles from '@/components/blog/RelatedArticles';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
+  alternates: { canonical: canonicalUrl('/services/custom-software-development') },
   title: 'Custom Software Development Services | SniperCoders',
   description:
     'SniperCoders builds custom software, dashboards, admin panels, workflow automation, API integrations, CRM tools, and business systems for growing teams.',
@@ -29,7 +34,7 @@ const process = [
 export default function CustomSoftwareDevelopmentPage() {
   return (
     <>
-      <main className="min-h-screen overflow-hidden bg-[#05070d] text-white">
+      <div className="min-h-screen overflow-hidden bg-[#05070d] text-white">
         <section className="relative isolate px-4 pb-14 pt-24 sm:px-6 lg:px-8 lg:pt-28">
           <div className="absolute inset-0 -z-10 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:56px_56px]" />
           <div className="absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(ellipse_at_top,rgba(34,211,238,0.22),transparent_58%)]" />
@@ -99,7 +104,8 @@ export default function CustomSoftwareDevelopmentPage() {
             </Link>
           </div>
         </section>
-      </main>
+      </div>
+      <RelatedArticles heading="Articles on software and business systems" terms={['custom software', 'software development', 'dashboard', 'workflow automation', 'API integration']} />
       <Footer />
     </>
   );

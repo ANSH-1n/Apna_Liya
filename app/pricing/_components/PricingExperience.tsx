@@ -1772,7 +1772,7 @@ Page: ${leadSource.page}`
 
   return (
     <>
-      <main className="min-h-screen overflow-hidden bg-[#05070d] text-white">
+      <div className="min-h-screen overflow-hidden bg-[#05070d] text-white">
         <section className="relative isolate px-4 pb-14 pt-24 sm:px-6 sm:pb-16 lg:px-8 lg:pt-28">
           <div className="absolute inset-0 -z-10 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:56px_56px]" />
           <div className="absolute inset-x-0 top-0 -z-10 h-[30rem] bg-[radial-gradient(ellipse_at_top,rgba(34,211,238,0.24),transparent_58%)]" />
@@ -2145,7 +2145,7 @@ Page: ${leadSource.page}`
           Request quote
           <MessageCircle className="h-4 w-4" />
         </a>
-      </main>
+      </div>
       <Footer />
     </>
   )

@@ -2,6 +2,9 @@
 import PricingExperience from '../_components/PricingExperience'
 import { getPricingMetadata, pricingPages } from '../pricing-data'
 import type { Metadata } from 'next'
+import RelatedArticles from '@/components/blog/RelatedArticles'
+
+export const dynamic = 'force-dynamic'
 
 const page = pricingPages['social-media-marketing']
 
@@ -35,5 +38,5 @@ export const metadata: Metadata = {
 }
 
 export default function SocialMediaMarketingPricingPage() {
-  return <PricingExperience page={page} />
+  return <><PricingExperience page={page} /><RelatedArticles heading="Articles on social media strategy and marketing" terms={['social media marketing', 'social media strategy', 'Instagram marketing', 'content strategy']} /></>
 }

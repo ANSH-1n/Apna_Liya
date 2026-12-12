@@ -2,8 +2,13 @@ import Footer from '@/components/Footer';
 import { ArrowRight, Bell, CheckCircle2, Database, Layout, Smartphone, Store, Zap } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { canonicalUrl } from '@/lib/canonical';
+import RelatedArticles from '@/components/blog/RelatedArticles';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
+  alternates: { canonical: canonicalUrl('/services/mobile-development') },
   title: 'Mobile App Development Services | SniperCoders',
   description:
     'SniperCoders designs and develops mobile apps, MVPs, customer apps, booking apps, eCommerce apps, dashboards, and app backends for growing businesses.',
@@ -29,7 +34,7 @@ const process = [
 export default function MobileDevelopmentPage() {
   return (
     <>
-      <main className="min-h-screen overflow-hidden bg-[#05070d] text-white">
+      <div className="min-h-screen overflow-hidden bg-[#05070d] text-white">
         <section className="relative isolate px-4 pb-14 pt-24 sm:px-6 lg:px-8 lg:pt-28">
           <div className="absolute inset-0 -z-10 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:56px_56px]" />
           <div className="absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(ellipse_at_top,rgba(34,211,238,0.22),transparent_58%)]" />
@@ -99,7 +104,8 @@ export default function MobileDevelopmentPage() {
             </Link>
           </div>
         </section>
-      </main>
+      </div>
+      <RelatedArticles heading="Articles on mobile apps and product development" terms={['mobile app', 'app development', 'Android app', 'iOS app', 'app MVP']} />
       <Footer />
     </>
   );

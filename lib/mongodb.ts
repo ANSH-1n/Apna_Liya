@@ -1,12 +1,18 @@
 import { MongoClient } from 'mongodb'
 import type { QuoteRequestDocument } from './leads'
+import type { BlogDocument, BlogSlugRedirect } from './blog-types'
 
 const uri = process.env.MONGODB_URI
 
-const options = {}
+const options = {
+  serverSelectionTimeoutMS: 8_000,
+  connectTimeoutMS: 8_000,
+  maxPoolSize: 10,
+}
 
 let clientPromise: Promise<MongoClient> | undefined
 let indexesPromise: Promise<void> | undefined
+let blogIndexesPromise: Promise<void> | undefined
 
 declare global {
   // eslint-disable-next-line no-var
@@ -30,6 +36,37 @@ function getClientPromise() {
   }
 
   return clientPromise
+}
+
+export async function getDatabase() {
+  const connectedClient = await getClientPromise()
+  return connectedClient.db()
+}
+
+export async function getBlogsCollection() {
+  const db = await getDatabase()
+  const collection = db.collection<BlogDocument>('blog_articles')
+
+  if (!blogIndexesPromise) {
+    blogIndexesPromise = Promise.all([
+      collection.createIndex({ slug: 1 }, { unique: true, name: 'blog_slug_unique' }),
+      collection.createIndex({ status: 1, publishedAt: -1 }, { name: 'blog_status_publishedAt' }),
+      collection.createIndex({ status: 1, scheduledAt: 1 }, { name: 'blog_status_scheduledAt' }),
+      collection.createIndex({ updatedAt: -1 }, { name: 'blog_updatedAt' }),
+      db.collection<BlogSlugRedirect>('blog_slug_redirects').createIndex({ oldSlug: 1 }, { unique: true, name: 'blog_old_slug_unique' }),
+    ]).then(() => undefined).catch((error) => {
+      blogIndexesPromise = undefined
+      throw error
+    })
+  }
+
+  await blogIndexesPromise
+  return collection
+}
+
+export async function getBlogSlugRedirectsCollection() {
+  const db = await getDatabase()
+  return db.collection<BlogSlugRedirect>('blog_slug_redirects')
 }
 
 export async function getQuoteRequestsCollection() {

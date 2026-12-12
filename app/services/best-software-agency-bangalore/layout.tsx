@@ -25,9 +25,6 @@ export const metadata: Metadata = {
     'custom software development bangalore',
     'ai automation agency bangalore',
   ],
-  alternates: {
-    canonical: 'https://www.snipercoders.in/services/best-software-agency-bangalore',
-  },
   openGraph: {
     title: 'Social Media Marketing & Video Editing in Bangalore | SniperCoders',
     description: 'Video editing, social media management, and ad creatives for Bangalore businesses. Explore packages and request a custom quote.',

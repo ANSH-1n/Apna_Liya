@@ -32,7 +32,9 @@ export const metadata: Metadata = {
     siteName: 'SniperCoders',
     images: [
       {
-        url: '/images/logo_sniper.ico',
+        url: 'https://www.snipercoders.in/images/snipercoders-og-image.webp',
+        width: 1200,
+        height: 630,
         alt: 'SniperCoders digital growth agency',
       },
     ],
@@ -43,6 +45,12 @@ export const metadata: Metadata = {
     title: 'Video Editing & Social Media Marketing Agency | SniperCoders',
     description:
       'Short-form video editing, social media management, and Meta & Google ad creatives for growing brands.',
+    images: [
+      {
+        url: 'https://www.snipercoders.in/images/snipercoders-og-image.webp',
+        alt: 'SniperCoders digital growth agency',
+      },
+    ],
   },
 };
 
@@ -204,7 +212,7 @@ function PrimaryCtas() {
 export default function Home() {
   return (
     <>
-      <main className="min-h-screen overflow-hidden bg-[#05070d] text-white">
+      <div className="min-h-screen overflow-hidden bg-[#05070d] text-white">
         {/* HERO SECTION */}
         <section className="relative isolate px-4 pb-14 pt-14 sm:px-6 sm:pt-20 lg:px-8 lg:pb-20 lg:pt-24">
           <div className="absolute inset-0 -z-10 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:56px_56px]" />
@@ -410,7 +418,7 @@ export default function Home() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
 
       <Footer />
     </>

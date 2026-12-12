@@ -66,7 +66,7 @@ const process = [
 
 export default function BangaloreSoftwareAgencyPage() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#05070d] text-white">
+    <div className="min-h-screen overflow-hidden bg-[#05070d] text-white">
       <section className="relative isolate px-4 pb-16 pt-28 sm:px-6 lg:px-8 lg:pb-20 lg:pt-32">
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(rgba(34,211,238,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(34,211,238,0.06)_1px,transparent_1px)] bg-[size:44px_44px]" />
         <div className="absolute left-1/2 top-0 -z-10 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-cyan-400/10 blur-3xl" />
@@ -253,6 +253,6 @@ export default function BangaloreSoftwareAgencyPage() {
       </section>
 
       <Footer />
-    </main>
+    </div>
   );
 }

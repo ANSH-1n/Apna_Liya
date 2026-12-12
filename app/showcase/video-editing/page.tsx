@@ -3,9 +3,11 @@ import Footer from '@/components/Footer';
 import { Play } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { canonicalUrl } from '@/lib/canonical';
 
 // ✅ Metadata for AI discovery
 export const metadata: Metadata = {
+  alternates: { canonical: canonicalUrl('/showcase/video-editing') },
   title: 'Video Editing Showcase | SniperCoders Portfolio',
   description: 'Explore SniperCoders video editing portfolio featuring real estate, fitness, gaming, vehicle accessories, and influencer content. Professional short-form video editing for social media.',
   keywords: [
@@ -130,7 +132,7 @@ export default async function VideoEditingShowcasePage({
 
   return (
     <>
-      <main className="min-h-screen overflow-hidden bg-[#05070d] text-white">
+      <div className="min-h-screen overflow-hidden bg-[#05070d] text-white">
 
         {/* ── AI-FRIENDLY HERO ── */}
         <section className="relative isolate px-4 pb-14 pt-24 sm:px-6 sm:pb-16 lg:px-8">
@@ -249,7 +251,7 @@ export default async function VideoEditingShowcasePage({
           </div>
         </section>
 
-      </main>
+      </div>
       <Footer />
     </>
   );
