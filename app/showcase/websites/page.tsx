@@ -20,6 +20,26 @@ const fadeUp = {
 
 const projects = [
   {
+    title: 'The Fandom Hub',
+    category: 'Entertainment',
+    type: 'Community Website',
+    image: '/images/thefandom.png',
+    icon: Code2,
+    summary: 'Explore The Fandom Hub website and its fan community experience.',
+    deliverables: ['Community website', 'Project preview', 'Live website', 'External project link'],
+    href: 'https://www.thefandomhub.com/',
+  },
+  {
+    title: 'Rouche Label',
+    category: 'Fashion & Apparel',
+    type: 'Fashion E-Commerce Website',
+    image: '/images/rouche-webiste.png',
+    icon: ShoppingBag,
+    summary: 'Explore the Rouche Label fashion storefront and product collection.',
+    deliverables: ['Fashion storefront', 'Product discovery', 'Live website', 'External project link'],
+    href: 'https://www.rouchelabel.com/',
+  },
+  {
     title: 'Bright Beam Energy',
     category: 'Renewable Energy',
     type: 'Energy Website',
@@ -89,17 +109,6 @@ const projects = [
     deliverables: ['CRM UI/UX', 'Automation flows', 'Dashboard design', 'Custom software system'],
     href: 'https://www.torkehub.com/',
   },
-  {
-    title: 'BRG Finery',
-    category: 'Fashion & E-Commerce',
-    type: 'Fashion E-Commerce Website',
-    image: '/images/frfr[1].png',
-    icon: ShoppingBag,
-    summary: 'A premium online store with catalogue, checkout, and client-manageable backend.',
-    deliverables: ['Custom catalogue', 'Payment integration', 'Mobile-first store', 'Admin workflow'],
-    href: 'https://brgfinery.com/',
-  },
-
   {
     title: 'Jai Mata Di Tour & Travels',
     category: 'Travel',
@@ -226,13 +235,19 @@ export default function WebsiteShowcasePage() {
                   transition={{ duration: 0.55, delay: index * 0.03 }}
                   className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]"
                 >
-                  <div className="relative h-56 overflow-hidden bg-slate-950 sm:h-64">
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit ${project.title} website (opens in a new tab)`}
+                    className="group/image relative block h-56 overflow-hidden bg-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-cyan-300 sm:h-64"
+                  >
                     {project.image ? <Image
                       src={project.image}
-                      alt={`${project.title} case study by SniperCoders`}
+                      alt={`${project.title} website preview`}
                       fill
                       sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover"
+                      className="object-cover transition duration-500 group-hover/image:scale-105"
                       priority={index < 2}
                     /> : <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_20%,rgba(34,211,238,.2),transparent_40%),linear-gradient(135deg,#0e1725,#05070d)]" aria-hidden="true" />}
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/25 to-transparent" />
@@ -244,7 +259,10 @@ export default function WebsiteShowcasePage() {
                         <Icon className="h-5 w-5" />
                       </div>
                     </div>
-                  </div>
+                    <span className="absolute right-5 top-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-slate-950/75 px-3 py-2 text-xs font-semibold text-white opacity-0 backdrop-blur transition group-hover/image:opacity-100 group-focus-visible/image:opacity-100">
+                      Visit website <ExternalLink className="h-3.5 w-3.5" />
+                    </span>
+                  </a>
                   <div className="p-5 sm:p-6">
                     <p className="text-sm font-medium text-cyan-300">{project.type}</p>
                     <h2 className="mt-2 text-2xl font-semibold">{project.title}</h2>

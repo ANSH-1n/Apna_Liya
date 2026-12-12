@@ -95,6 +95,13 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <Script
+          id="google-adsense-account"
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3149354088075131"
+          crossOrigin="anonymous"
+          strategy="beforeInteractive"
+        />
+        <Script
           id="openai-ads-pixel"
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{

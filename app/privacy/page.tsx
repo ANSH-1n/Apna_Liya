@@ -165,6 +165,18 @@ export default function PrivacyPolicyPage() {
               );
             })}
           </div>
+          <div className="mx-auto mt-5 max-w-5xl rounded-2xl border border-white/10 bg-white/[0.04] p-6 text-slate-300">
+            <h2 className="text-xl font-semibold text-white">Advertising and cookie choices</h2>
+            <p className="mt-3 leading-7">
+              Google may use cookies to serve ads based on a visitor&apos;s previous visits to this website or other websites. Visitors can opt out of personalized advertising through{' '}
+              <a className="text-cyan-300 underline underline-offset-4" href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>
+              {' '}or use the{' '}
+              <a className="text-cyan-300 underline underline-offset-4" href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">Digital Advertising Alliance choices page</a>.
+              {' '}Read more in{' '}
+              <a className="text-cyan-300 underline underline-offset-4" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy &amp; Terms</a>.
+              {' '}You can also manage cookies in your browser. Advertising and analytics technologies may be subject to your settings, applicable law, and any consent choices presented to you.
+            </p>
+          </div>
         </section>
 
         {/* ✅ CTA SECTION */}
