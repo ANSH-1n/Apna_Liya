@@ -255,6 +255,136 @@ body {
 .article-editor table { border-collapse: collapse; }
 .article-editor th, .article-editor td { border: 1px solid rgba(255,255,255,.2); padding: .4rem .6rem; }
 .article-editor pre { border-radius: .75rem; background: #020617; padding: 1rem; color: #a5f3fc; }
+
+/* Lightweight replacement for the full-screen Three.js navbar particle field. */
+.navbar-particle-field {
+  --particle-pointer-x: 0px;
+  --particle-pointer-y: 0px;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translate3d(var(--particle-pointer-x), var(--particle-pointer-y), 0);
+  transition: transform 180ms ease-out;
+}
+
+.navbar-particle-cloud {
+  position: absolute;
+  inset: -2%;
+  opacity: .72;
+  background-image:
+    radial-gradient(circle at 8px 12px, rgba(0, 255, 255, .72) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 37px 44px, rgba(34, 211, 238, .62) 0 .8px, transparent 1.5px),
+    radial-gradient(circle at 78px 17px, rgba(0, 255, 255, .58) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 116px 62px, rgba(34, 211, 238, .68) 0 .9px, transparent 1.5px),
+    radial-gradient(circle at 24px 91px, rgba(0, 255, 255, .54) 0 .8px, transparent 1.5px),
+    radial-gradient(circle at 69px 108px, rgba(34, 211, 238, .7) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 104px 128px, rgba(0, 255, 255, .6) 0 .9px, transparent 1.5px),
+    radial-gradient(circle at 143px 99px, rgba(34, 211, 238, .56) 0 .8px, transparent 1.5px);
+  background-size: 127px 139px, 157px 163px, 191px 173px, 211px 149px,
+    151px 197px, 183px 131px, 229px 211px, 173px 227px;
+  animation: navbar-particle-drift 34s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes navbar-particle-drift {
+  from { transform: translate3d(-.35%, .25%, 0) rotateX(-.6deg) rotateY(.5deg); }
+  to { transform: translate3d(.35%, -.25%, 0) rotateX(.6deg) rotateY(-.5deg); }
+}
+
+.navbar-desktop-dropdown {
+  opacity: 0;
+  transform: translateY(-10px);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 200ms ease, visibility 0s linear 200ms;
+}
+
+.navbar-desktop-dropdown[data-open="true"] {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.navbar-mobile-panel,
+.navbar-mobile-submenu {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+  transition: grid-template-rows 300ms ease, opacity 300ms ease, visibility 0s linear 300ms;
+}
+
+.navbar-mobile-panel[data-open="true"],
+.navbar-mobile-submenu[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.navbar-mobile-panel-inner,
+.navbar-mobile-submenu-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.navbar-mobile-panel:not([data-open="true"]),
+.navbar-mobile-submenu:not([data-open="true"]) {
+  visibility: hidden;
+}
+
+.navbar-mobile-submenu { margin-bottom: 0; }
+.navbar-mobile-submenu[data-open="true"] { margin-bottom: .5rem; }
+
+.footer-enter {
+  animation: footer-fade-up 800ms ease-out both;
+}
+
+.footer-link-item {
+  transition: transform 300ms ease;
+}
+
+.footer-link-item:hover {
+  transform: translateX(8px);
+}
+
+@keyframes footer-fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: footer-gradient 3s ease infinite;
+}
+
+@keyframes footer-gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-particle-field,
+  .navbar-particle-cloud,
+  .footer-enter,
+  .footer-link-item,
+  .animate-gradient {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .navbar-particle-field,
+  .navbar-particle-cloud,
+  .footer-link-item:hover {
+    transform: none !important;
+  }
+}
 .form-panel { border: 1px solid rgba(255,255,255,.1); border-radius: 1rem; background: rgba(255,255,255,.035); padding: 1.25rem; }
 .panel-title { font-size: 1rem; font-weight: 650; color: #f8fafc; }
 .action-primary, .action-secondary { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; gap: .5rem; border-radius: 9999px; padding: .65rem 1rem; font-size: .875rem; font-weight: 650; transition: background-color .2s, border-color .2s, opacity .2s; }

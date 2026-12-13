@@ -219,8 +219,8 @@ export default function Home() {
 
           <div className="absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(ellipse_at_top,rgba(34,211,238,0.22),transparent_58%)]" />
 
-          <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
-            <div className="max-w-4xl">
+          <div className="mx-auto grid max-w-7xl items-center gap-x-12 gap-y-0 lg:grid-cols-[1.05fr_0.95fr]">
+            <div className="max-w-4xl lg:col-start-1 lg:row-start-1 lg:self-end">
               <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-4 py-2 text-sm text-cyan-100">
                 <BadgeCheck className="h-4 w-4 text-cyan-300" />
                 CREATIVE GROWTH FOR MODERN BRANDS
@@ -239,18 +239,14 @@ export default function Home() {
                 clearly.
               </p>
 
-              <div className="mt-6 lg:hidden">
-                <HomeVideoSlider />
-              </div>
-
-              <div className="mt-8">
-                <PrimaryCtas />
-              </div>
-
             </div>
 
-            <div className="relative hidden lg:block">
+            <div className="relative mt-6 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:mt-0 lg:self-center">
               <HomeVideoSlider />
+            </div>
+
+            <div className="mt-8 lg:col-start-1 lg:row-start-2 lg:self-start">
+              <PrimaryCtas />
             </div>
           </div>
         </section>

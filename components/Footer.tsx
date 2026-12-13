@@ -261,24 +261,9 @@
 
 
 // FILE PATH: components/Footer.tsx
-"use client";
-
-import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 import { FaFacebookF, FaInstagram, FaYoutube } from "react-icons/fa";
 import Link from "next/link";
-
-const textVariants = {
-  initial: { opacity: 0, y: 20 },
-  animate: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.8,
-      ease: "easeOut",
-    },
-  },
-};
 
 export default function Footer() {
   return (
@@ -287,12 +272,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10">
 
           {/* Brand Column */}
-          <motion.div
-            className="lg:col-span-1"
-            variants={textVariants}
-            initial="initial"
-            animate="animate"
-          >
+          <div className="footer-enter lg:col-span-1">
             <div className="flex items-center mb-6">
               <div className="text-3xl font-extrabold">
                 <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-300 to-fuchsia-400 animate-gradient">
@@ -314,10 +294,10 @@ export default function Footer() {
                 <FaYoutube className="h-5 w-5" aria-hidden="true" />
               </a>
             </div>
-          </motion.div>
+          </div>
 
           {/* Our Services */}
-          <motion.div variants={textVariants} initial="initial" animate="animate">
+          <div className="footer-enter">
             <h3 className="text-lg font-semibold mb-6 text-cyan-300">Creative Growth</h3>
             <ul className="space-y-3">
               {[
@@ -326,7 +306,7 @@ export default function Footer() {
                 { label: "Meta & Google Ad Creatives", href: "/services/digital-marketing" },
                 { label: "Brand Storytelling", href: "/showcase/video-editing" },
               ].map((item, i) => (
-                <motion.li key={i} whileHover={{ x: 8 }} transition={{ duration: 0.3 }}>
+                <li key={i} className="footer-link-item">
                   <Link
                     href={item.href}
                     className="text-gray-300 hover:text-cyan-400 transition-colors text-sm flex items-center group"
@@ -334,12 +314,12 @@ export default function Footer() {
                     <ChevronRight className="w-4 h-4 mr-1 opacity-0 group-hover:opacity-100 transition-opacity" />
                     {item.label}
                   </Link>
-                </motion.li>
+                </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
 
-          <motion.div variants={textVariants} initial="initial" animate="animate">
+          <div className="footer-enter">
             <h3 className="text-lg font-semibold mb-6 text-cyan-300">Technology Services</h3>
             <ul className="space-y-3">
               {[
@@ -349,18 +329,18 @@ export default function Footer() {
                 { label: "IT Consulting", href: "/services/it-consulting" },
                 { label: "App Development", href: "/services/app-development" },
               ].map((item) => (
-                <motion.li key={item.label} whileHover={{ x: 8 }} transition={{ duration: 0.3 }}>
+                <li key={item.label} className="footer-link-item">
                   <a href={item.href} className="text-gray-300 hover:text-cyan-400 transition-colors text-sm flex items-center group">
                     <ChevronRight className="w-4 h-4 mr-1 opacity-0 group-hover:opacity-100 transition-opacity" />
                     {item.label}
                   </a>
-                </motion.li>
+                </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
 
           {/* Pricing */}
-          <motion.div variants={textVariants} initial="initial" animate="animate">
+          <div className="footer-enter">
             <h3 className="text-lg font-semibold mb-6 text-cyan-300">Pricing</h3>
             <ul className="space-y-3">
               {[
@@ -368,7 +348,7 @@ export default function Footer() {
                 { label: "Social Media Marketing Pricing", href: "/pricing/social-media-marketing" },
                 { label: "Web Development Pricing", href: "/pricing/web-development" },
               ].map((item, i) => (
-                <motion.li key={i} whileHover={{ x: 8 }} transition={{ duration: 0.3 }}>
+                <li key={i} className="footer-link-item">
                   <Link
                     href={item.href}
                     className="text-gray-300 hover:text-cyan-400 transition-colors text-sm flex items-center group"
@@ -376,7 +356,7 @@ export default function Footer() {
                     <ChevronRight className="w-4 h-4 mr-1 opacity-0 group-hover:opacity-100 transition-opacity" />
                     {item.label}
                   </Link>
-                </motion.li>
+                </li>
               ))}
             </ul>
 
@@ -389,7 +369,7 @@ export default function Footer() {
                 { label: "FAQs", href: "/faqs" },
                 { label: "Blog", href: "/blog" },
               ].map((item, i) => (
-                <motion.li key={i} whileHover={{ x: 8 }} transition={{ duration: 0.3 }}>
+                <li key={i} className="footer-link-item">
                   <Link
                     href={item.href}
                     className="text-gray-300 hover:text-cyan-400 transition-colors text-sm flex items-center group"
@@ -397,19 +377,19 @@ export default function Footer() {
                     <ChevronRight className="w-4 h-4 mr-1 opacity-0 group-hover:opacity-100 transition-opacity" />
                     {item.label}
                   </Link>
-                </motion.li>
+                </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
 
           {/* We Serve - Locations Part 1 */}
-          <motion.div variants={textVariants} initial="initial" animate="animate">
+          <div className="footer-enter">
             <h3 className="text-lg font-semibold mb-6 text-cyan-300">Technology Services by Location</h3>
             <ul className="space-y-3">
               {[
                 { label: "Social Media Marketing in Bangalore", href: "/social-media-marketing-agency-bangalore" },
               ].map((item, i) => (
-                <motion.li key={i} whileHover={{ x: 8 }} transition={{ duration: 0.3 }}>
+                <li key={i} className="footer-link-item">
                   <Link
                     href={item.href}
                     className="text-gray-300 hover:text-cyan-400 transition-colors text-sm flex items-center group"
@@ -417,19 +397,19 @@ export default function Footer() {
                     <ChevronRight className="w-4 h-4 mr-1 opacity-0 group-hover:opacity-100 transition-opacity" />
                     {item.label}
                   </Link>
-                </motion.li>
+                </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
 
           {/* We Serve - Locations Part 2 */}
-          <motion.div variants={textVariants} initial="initial" animate="animate">
+          <div className="footer-enter">
             <h3 className="text-lg font-semibold mb-6 text-cyan-300 lg:invisible lg:h-0 lg:mb-0">More Technology Locations</h3>
             <ul className="space-y-3">
               {[
                 { label: "All Locations →", href: "/services/locations" },
               ].map((item, i) => (
-                <motion.li key={i} whileHover={{ x: 8 }} transition={{ duration: 0.3 }}>
+                <li key={i} className="footer-link-item">
                   <a
                     href={item.href}
                     className="text-gray-300 hover:text-cyan-400 transition-colors text-sm flex items-center group"
@@ -437,7 +417,7 @@ export default function Footer() {
                     <ChevronRight className="w-4 h-4 mr-1 opacity-0 group-hover:opacity-100 transition-opacity" />
                     {item.label}
                   </a>
-                </motion.li>
+                </li>
               ))}
             </ul>
 
@@ -448,7 +428,7 @@ export default function Footer() {
                 { label: "Portfolio", href: "/showcase" },
                 { label: "AI Agents", href: "/agents" },
               ].map((item, i) => (
-                <motion.div key={i} whileHover={{ x: 8 }} transition={{ duration: 0.3 }}>
+                <div key={i} className="footer-link-item">
                   <a
                     href={item.href}
                     className="text-gray-300 hover:text-cyan-400 transition-colors text-sm flex items-center group"
@@ -456,20 +436,15 @@ export default function Footer() {
                     <ChevronRight className="w-4 h-4 mr-1 opacity-0 group-hover:opacity-100 transition-opacity" />
                     {item.label}
                   </a>
-                </motion.div>
+                </div>
               ))}
             </div>
-          </motion.div>
+          </div>
 
         </div>
 
         {/* Contact bar */}
-        <motion.div
-          className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row gap-4 sm:gap-8 justify-center sm:justify-start"
-          variants={textVariants}
-          initial="initial"
-          animate="animate"
-        >
+        <div className="footer-enter mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row gap-4 sm:gap-8 justify-center sm:justify-start">
           <a
             href="https://wa.me/917006377796"
             target="_blank"
@@ -490,35 +465,19 @@ export default function Footer() {
             </svg>
             snipercoders25@gmail.com
           </a>
-        </motion.div>
+        </div>
 
         {/* Bottom Bar */}
-        <motion.div
-          className="mt-8 pt-8 border-t border-white/10 text-center text-gray-400 text-sm"
-          variants={textVariants}
-          initial="initial"
-          animate="animate"
-        >
+        <div className="footer-enter mt-8 pt-8 border-t border-white/10 text-center text-gray-400 text-sm">
           <p>
             Copyright {new Date().getFullYear()} SniperCoders - Creative Growth Agency for Modern Brands. All rights reserved.
           </p>
           <p className="mt-2 text-xs text-gray-500">
             Social Media Growth | Short-Form Video Editing | Content Strategy | Brand Storytelling
           </p>
-        </motion.div>
+        </div>
       </div>
 
-      <style jsx>{`
-        @keyframes gradient {
-          0% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-          100% { background-position: 0% 50%; }
-        }
-        .animate-gradient {
-          background-size: 200% 200%;
-          animation: gradient 3s ease infinite;
-        }
-      `}</style>
     </footer>
   );
 }

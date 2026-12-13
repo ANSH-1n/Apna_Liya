@@ -129,7 +129,7 @@ export default function ArticleView({
 
         {!preview && <><ArticleJsonLd article={article} /><ArticleBreadcrumbJsonLd article={article} /></>}
         <div className="mx-auto mt-12 grid max-w-5xl gap-10 lg:grid-cols-[minmax(0,1fr)_250px]">
-          <ArticleBody html={article.content} />
+          <ArticleBody html={article.content} slug={article.slug} />
           {headings.length > 0 && <aside className="order-first self-start rounded-2xl border border-white/10 bg-white/[0.04] p-5 lg:order-last lg:sticky lg:top-28">
             <h2 className="font-semibold text-white">In this article</h2>
             <ol className="mt-4 space-y-3 text-sm text-slate-300">

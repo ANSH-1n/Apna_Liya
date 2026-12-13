@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { canonicalUrl } from '@/lib/canonical';
 import RelatedArticles from '@/components/blog/RelatedArticles';
+import RelatedServiceLinks from '@/components/RelatedServiceLinks';
 
 export const dynamic = 'force-dynamic';
 
@@ -105,6 +106,10 @@ export default function MobileDevelopmentPage() {
           </div>
         </section>
       </div>
+      <RelatedServiceLinks links={[
+        { href: '/services/web-development', label: 'Website development services' },
+        { href: '/services/custom-software-development', label: 'Custom software development' },
+      ]} />
       <RelatedArticles heading="Articles on mobile apps and product development" terms={['mobile app', 'app development', 'Android app', 'iOS app', 'app MVP']} />
       <Footer />
     </>

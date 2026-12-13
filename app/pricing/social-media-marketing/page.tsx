@@ -3,6 +3,7 @@ import PricingExperience from '../_components/PricingExperience'
 import { getPricingMetadata, pricingPages } from '../pricing-data'
 import type { Metadata } from 'next'
 import RelatedArticles from '@/components/blog/RelatedArticles'
+import RelatedServiceLinks from '@/components/RelatedServiceLinks'
 
 export const dynamic = 'force-dynamic'
 
@@ -38,5 +39,8 @@ export const metadata: Metadata = {
 }
 
 export default function SocialMediaMarketingPricingPage() {
-  return <><PricingExperience page={page} /><RelatedArticles heading="Articles on social media strategy and marketing" terms={['social media marketing', 'social media strategy', 'Instagram marketing', 'content strategy']} /></>
+  return <><PricingExperience page={page} /><RelatedServiceLinks links={[
+    { href: '/services/digital-marketing', label: 'Social media marketing and digital growth services' },
+    { href: '/pricing/video-editing', label: 'Video editing services and pricing' },
+  ]} /><RelatedArticles heading="Articles on social media strategy and marketing" terms={['social media marketing', 'social media strategy', 'Instagram marketing', 'content strategy']} /></>
 }

@@ -4,8 +4,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import * as THREE from 'three';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -14,7 +12,7 @@ export default function Navbar() {
   const [openedByClick, setOpenedByClick] = useState(false);
   const [pricingOpenedByClick, setPricingOpenedByClick] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const particleFieldRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const pricingDropdownRef = useRef<HTMLDivElement>(null);
   
@@ -49,93 +47,30 @@ export default function Navbar() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
   
-  // Three.js background animation setup
+  // Keep the lightweight particle parallax in CSS instead of creating a WebGL renderer.
   useEffect(() => {
-    if (!canvasRef.current) return;
-    
-    // Create scene, camera, and renderer
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-    const renderer = new THREE.WebGLRenderer({
-      canvas: canvasRef.current,
-      alpha: true,
-      antialias: true
-    });
-    
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    
-    // Create particles
-    const particlesGeometry = new THREE.BufferGeometry();
-    const particlesCount = 500;
-    
-    const posArray = new Float32Array(particlesCount * 3);
-    
-    for (let i = 0; i < particlesCount * 3; i++) {
-      posArray[i] = (Math.random() - 0.5) * 5;
-    }
-    
-    particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-    
-    // Materials - Brighter color for better visibility on dark backgrounds
-    const particlesMaterial = new THREE.PointsMaterial({
-      size: 0.008,
-      color: 0x00ffff, // Brighter teal color for better visibility
-      transparent: true,
-      opacity: 0.8,
-    });
-    
-    // Mesh
-    const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
-    scene.add(particlesMesh);
-    
-    camera.position.z = 2;
-    
-    // Animation
-    let mouseX = 0;
-    let mouseY = 0;
-    
-    const handleMouseMove = (event: MouseEvent) => {
-      mouseX = event.clientX / window.innerWidth - 0.5;
-      mouseY = event.clientY / window.innerHeight - 0.5;
+    const field = particleFieldRef.current;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!field || reducedMotion.matches) return;
+
+    let frame = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+    const handlePointerMove = (event: PointerEvent) => {
+      pointerX = ((event.clientX / window.innerWidth) - 0.5) * 12;
+      pointerY = ((event.clientY / window.innerHeight) - 0.5) * 12;
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        field.style.setProperty('--particle-pointer-x', `${pointerX}px`);
+        field.style.setProperty('--particle-pointer-y', `${pointerY}px`);
+        frame = 0;
+      });
     };
-    
-    window.addEventListener('mousemove', handleMouseMove);
-    
-    // Handle resize
-    const handleResize = () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    };
-    
-    window.addEventListener('resize', handleResize);
-    
-    // Animation loop
-    const animate = () => {
-      requestAnimationFrame(animate);
-      
-      // Rotate particles
-      particlesMesh.rotation.y += 0.001;
-      particlesMesh.rotation.x += 0.0005;
-      
-      // Follow mouse with slight delay
-      particlesMesh.rotation.x += mouseY * 0.001;
-      particlesMesh.rotation.y += mouseX * 0.001;
-      
-      renderer.render(scene, camera);
-    };
-    
-    animate();
-    
-    // Cleanup
+
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('resize', handleResize);
-      scene.remove(particlesMesh);
-      particlesGeometry.dispose();
-      particlesMaterial.dispose();
-      renderer.dispose();
+      window.removeEventListener('pointermove', handlePointerMove);
+      if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
 
@@ -151,7 +86,7 @@ export default function Navbar() {
   ];
 
   const serviceItems = [
-    { name: 'Social Media Growth', href: '/services/digital-marketing' },
+    { name: 'Social Media, SEO & Ads', href: '/services/digital-marketing' },
     { name: 'Video Editing Showcase', href: '/showcase/video-editing' },
     { name: 'Web Development', href: '/services/web-development' },
     { name: 'Mobile App Development', href: '/services/mobile-development' },
@@ -163,12 +98,6 @@ export default function Navbar() {
     { name: 'Social Media Marketing', href: '/pricing/social-media-marketing' },
     { name: 'Website & Software Development', href: '/pricing/web-development' },
   ];
-
-  const dropdownVariants = {
-    hidden: { opacity: 0, y: -10, transition: { duration: 0.3, ease: 'easeInOut' } },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.3, ease: 'easeInOut' } },
-    exit: { opacity: 0, y: -10, transition: { duration: 0.2, ease: 'easeInOut' } },
-  };
 
   const handleArrowClick = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -206,11 +135,9 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Three.js Background Canvas */}
-      <canvas 
-        ref={canvasRef} 
-        className="fixed top-0 left-0 w-full h-full z-10 pointer-events-none"
-      />
+      <div ref={particleFieldRef} className="navbar-particle-field" aria-hidden="true">
+        <div className="navbar-particle-cloud" />
+      </div>
       
       <header 
         className={`py-4 fixed top-0 w-full z-20 shadow-md transition-all duration-300 
@@ -259,6 +186,8 @@ export default function Navbar() {
                       onClick={handleArrowClick}
                       className="text-white hover:text-teal-300 transition-all ml-1 focus:outline-none"
                       aria-label="Toggle services dropdown"
+                      aria-expanded={isServicesOpen}
+                      aria-controls="desktop-services-dropdown"
                     >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -280,6 +209,8 @@ export default function Navbar() {
                       onClick={handlePricingArrowClick}
                       className="text-white hover:text-teal-300 transition-all ml-1 focus:outline-none"
                       aria-label="Toggle pricing dropdown"
+                      aria-expanded={isPricingOpen}
+                      aria-controls="desktop-pricing-dropdown"
                     >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -297,14 +228,13 @@ export default function Navbar() {
                     </button>
                   )}
                 </div>
-                {item.hasDropdown && isServicesOpen && (
-                  <AnimatePresence>
-                    <motion.div
-                      variants={dropdownVariants}
-                      initial="hidden"
-                      animate="visible"
-                      exit="exit"
-                      className="absolute left-0 mt-2 w-64 rounded-lg shadow-xl py-2 z-30 bg-black/80 backdrop-blur-lg border border-teal-900/30"
+                {item.hasDropdown && (
+                    <div
+                      id="desktop-services-dropdown"
+                      aria-hidden={!isServicesOpen}
+                      inert={!isServicesOpen}
+                      data-open={isServicesOpen}
+                      className="navbar-desktop-dropdown absolute left-0 mt-2 w-64 rounded-lg shadow-xl py-2 z-30 bg-black/80 backdrop-blur-lg border border-teal-900/30"
                       onMouseEnter={handleServiceHover}
                       onMouseLeave={handleServiceLeave}
                     >
@@ -323,17 +253,15 @@ export default function Navbar() {
                           </Link>
                         </div>
                       ))}
-                    </motion.div>
-                  </AnimatePresence>
+                    </div>
                 )}
-                {item.hasPricingDropdown && isPricingOpen && (
-                  <AnimatePresence>
-                    <motion.div
-                      variants={dropdownVariants}
-                      initial="hidden"
-                      animate="visible"
-                      exit="exit"
-                      className="absolute left-0 mt-2 w-72 rounded-lg shadow-xl py-2 z-30 bg-black/80 backdrop-blur-lg border border-teal-900/30"
+                {item.hasPricingDropdown && (
+                    <div
+                      id="desktop-pricing-dropdown"
+                      aria-hidden={!isPricingOpen}
+                      inert={!isPricingOpen}
+                      data-open={isPricingOpen}
+                      className="navbar-desktop-dropdown absolute left-0 mt-2 w-72 rounded-lg shadow-xl py-2 z-30 bg-black/80 backdrop-blur-lg border border-teal-900/30"
                       onMouseEnter={handlePricingHover}
                       onMouseLeave={handlePricingLeave}
                     >
@@ -352,8 +280,7 @@ export default function Navbar() {
                           </Link>
                         </div>
                       ))}
-                    </motion.div>
-                  </AnimatePresence>
+                    </div>
                 )}
               </div>
             ))}
@@ -364,6 +291,8 @@ export default function Navbar() {
             className="lg:hidden focus:outline-none text-white z-30"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle mobile menu"
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -383,15 +312,14 @@ export default function Navbar() {
         </div>
         
         {/* Mobile Navigation */}
-        <AnimatePresence>
-          {isOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.3 }}
-              className="lg:hidden w-full bg-black/90 backdrop-blur-md z-40 shadow-lg"
+            <div
+              id="mobile-navigation"
+              aria-hidden={!isOpen}
+              inert={!isOpen}
+              data-open={isOpen}
+              className="navbar-mobile-panel lg:hidden w-full bg-black/90 backdrop-blur-md z-40 shadow-lg"
             >
+              <div className="navbar-mobile-panel-inner">
               <div className="container mx-auto px-4 py-2">
                 <ul className="flex flex-col space-y-1">
                   {navItems.map((item) => (
@@ -417,6 +345,9 @@ export default function Navbar() {
                                 }
                               }}
                               className="text-white p-2 focus:outline-none"
+                              aria-label={item.hasDropdown ? 'Toggle services submenu' : 'Toggle pricing submenu'}
+                              aria-expanded={item.hasDropdown ? isServicesOpen : isPricingOpen}
+                              aria-controls={item.hasDropdown ? 'mobile-services-dropdown' : 'mobile-pricing-dropdown'}
                             >
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -439,14 +370,15 @@ export default function Navbar() {
                               </svg>
                             </button>
                           </div>
-                          <AnimatePresence>
-                            {item.hasDropdown && isServicesOpen && (
-                              <motion.div
-                                initial={{ opacity: 0, height: 0 }}
-                                animate={{ opacity: 1, height: 'auto' }}
-                                exit={{ opacity: 0, height: 0 }}
-                                className="bg-teal-900/20 rounded-md mb-2"
+                            {item.hasDropdown && (
+                              <div
+                                id="mobile-services-dropdown"
+                                aria-hidden={!isServicesOpen}
+                                inert={!isServicesOpen}
+                                data-open={isServicesOpen}
+                                className="navbar-mobile-submenu bg-teal-900/20 rounded-md mb-2"
                               >
+                                <div className="navbar-mobile-submenu-inner">
                                 {serviceItems.map((service) => (
                                   <Link
                                     key={service.name}
@@ -460,15 +392,18 @@ export default function Navbar() {
                                     {service.name}
                                   </Link>
                                 ))}
-                              </motion.div>
+                                </div>
+                              </div>
                             )}
-                            {item.hasPricingDropdown && isPricingOpen && (
-                              <motion.div
-                                initial={{ opacity: 0, height: 0 }}
-                                animate={{ opacity: 1, height: 'auto' }}
-                                exit={{ opacity: 0, height: 0 }}
-                                className="bg-teal-900/20 rounded-md mb-2"
+                            {item.hasPricingDropdown && (
+                              <div
+                                id="mobile-pricing-dropdown"
+                                aria-hidden={!isPricingOpen}
+                                inert={!isPricingOpen}
+                                data-open={isPricingOpen}
+                                className="navbar-mobile-submenu bg-teal-900/20 rounded-md mb-2"
                               >
+                                <div className="navbar-mobile-submenu-inner">
                                 {pricingItems.map((pricing) => (
                                   <Link
                                     key={pricing.name}
@@ -482,9 +417,9 @@ export default function Navbar() {
                                     {pricing.name}
                                   </Link>
                                 ))}
-                              </motion.div>
+                                </div>
+                              </div>
                             )}
-                          </AnimatePresence>
                         </>
                       ) : (
                         <Link
@@ -499,9 +434,8 @@ export default function Navbar() {
                   ))}
                 </ul>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+              </div>
+            </div>
       </header>
     </>
   );
