@@ -294,7 +294,7 @@ export default function Home() {
                   <p className="mt-4 leading-7 text-slate-300">
                     {service.copy}
                   </p>
-                  <Link href={service.href} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-cyan-200 hover:text-white">
+                  <Link href={service.href} className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cyan-200 hover:text-white lg:min-h-0">
                     {service.linkLabel}
                     <ArrowRight className="h-4 w-4" />
                   </Link>
@@ -407,8 +407,8 @@ export default function Home() {
               <div className="flex flex-col items-start lg:items-end">
                 <PrimaryCtas />
                 <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-200">
-                  <a href="tel:+917006377796" className="hover:text-cyan-200">+91 70063 77796</a>
-                  <a href="mailto:snipercoders25@gmail.com" className="hover:text-cyan-200">snipercoders25@gmail.com</a>
+                  <a href="tel:+917006377796" className="inline-flex min-h-11 items-center hover:text-cyan-200 lg:min-h-0">+91 70063 77796</a>
+                  <a href="mailto:snipercoders25@gmail.com" className="inline-flex min-h-11 items-center hover:text-cyan-200 lg:min-h-0">snipercoders25@gmail.com</a>
                 </div>
               </div>
             </div>

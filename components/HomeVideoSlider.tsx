@@ -82,7 +82,7 @@ export default function HomeVideoSlider() {
           <button
             type="button"
             onClick={showPrevious}
-            className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/45 text-white backdrop-blur transition hover:bg-black/70"
+            className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/45 text-white backdrop-blur transition hover:bg-black/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300 focus-visible:outline-offset-2 lg:h-10 lg:w-10"
             aria-label="Show previous real estate video"
           >
             <ChevronLeft className="h-5 w-5" />
@@ -90,7 +90,7 @@ export default function HomeVideoSlider() {
           <button
             type="button"
             onClick={showNext}
-            className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/45 text-white backdrop-blur transition hover:bg-black/70"
+            className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/45 text-white backdrop-blur transition hover:bg-black/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300 focus-visible:outline-offset-2 lg:h-10 lg:w-10"
             aria-label="Show next real estate video"
           >
             <ChevronRight className="h-5 w-5" />
@@ -99,25 +99,35 @@ export default function HomeVideoSlider() {
           <button
             type="button"
             onClick={toggleSound}
-            className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/45 text-white backdrop-blur transition hover:bg-black/70"
+            className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black/45 text-white backdrop-blur transition hover:bg-black/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300 focus-visible:outline-offset-2 lg:h-10 lg:w-10"
             aria-label={isMuted ? 'Turn video sound on' : 'Turn video sound off'}
           >
             {isMuted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
           </button>
         </div>
 
-        <div className="flex items-center justify-center gap-2 border-t border-white/10 p-4">
+        <div className="flex items-center justify-center gap-0 border-t border-white/10 p-4">
           {realEstateVideos.map((src, index) => (
             <button
               key={src}
               type="button"
               onClick={() => setActiveIndex(index)}
               className={[
-                'h-2 rounded-full transition-all',
-                index === activeIndex ? 'w-8 bg-cyan-300' : 'w-2 bg-white/25 hover:bg-white/50',
+                'group flex h-6 min-w-6 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300 focus-visible:outline-offset-2',
+                index === activeIndex ? 'w-8' : 'w-6',
               ].join(' ')}
               aria-label={`Show real estate video ${index + 1}`}
-            />
+            >
+              <span
+                className={[
+                  'block h-2 rounded-full transition-all',
+                  index === activeIndex
+                    ? 'w-8 bg-cyan-300'
+                    : 'w-2 bg-white/25 group-hover:bg-white/50',
+                ].join(' ')}
+                aria-hidden="true"
+              />
+            </button>
           ))}
         </div>
       </div>

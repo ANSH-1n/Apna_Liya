@@ -288,7 +288,7 @@ export default function Navbar() {
           
           {/* Mobile Menu Button */}
           <button
-            className="lg:hidden focus:outline-none text-white z-30"
+            className="lg:hidden inline-flex h-11 w-11 shrink-0 items-center justify-center text-white z-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300 focus-visible:outline-offset-2"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle mobile menu"
             aria-expanded={isOpen}
@@ -326,10 +326,10 @@ export default function Navbar() {
                     <li key={item.name} className="border-b border-gray-800/50 last:border-0">
                       {item.hasDropdown || item.hasPricingDropdown ? (
                         <>
-                          <div className="flex justify-between items-center py-3">
+                          <div className="flex justify-between items-center">
                             <Link
                               href={item.href}
-                              className="uppercase text-white hover:text-teal-300 font-medium w-full"
+                              className="inline-flex min-h-11 w-full items-center uppercase text-white hover:text-teal-300 font-medium"
                               onClick={() => setIsOpen(false)}
                             >
                               {item.name}
@@ -344,7 +344,7 @@ export default function Navbar() {
                                   setIsPricingOpen(!isPricingOpen);
                                 }
                               }}
-                              className="text-white p-2 focus:outline-none"
+                              className="inline-flex h-11 w-11 shrink-0 items-center justify-center text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300 focus-visible:outline-offset-2"
                               aria-label={item.hasDropdown ? 'Toggle services submenu' : 'Toggle pricing submenu'}
                               aria-expanded={item.hasDropdown ? isServicesOpen : isPricingOpen}
                               aria-controls={item.hasDropdown ? 'mobile-services-dropdown' : 'mobile-pricing-dropdown'}
