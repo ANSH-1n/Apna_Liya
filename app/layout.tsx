@@ -4,7 +4,6 @@ import type { Metadata } from 'next';
 import { Poppins } from 'next/font/google';
 import { GoogleTagManager } from '@next/third-parties/google';
 import Script from 'next/script';
-import { ThemeProvider } from '../context/ThemeContext';
 import OpenAIAdsTracking from '../components/OpenAIAdsTracking';
 import Navbar from '../components/Navbar';
 import { CANONICAL_ORIGIN } from '@/lib/canonical';
@@ -171,8 +170,7 @@ export default function RootLayout({
       </head>
 
       <body className={`${poppins.className} transition-all duration-300`}>
-        <ThemeProvider>
-          <OpenAIAdsTracking />
+        <OpenAIAdsTracking />
           <a href="#main-content" className="sr-only z-[10000] rounded bg-cyan-300 px-4 py-3 font-semibold text-slate-950 focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
           <Navbar />
 
@@ -226,8 +224,6 @@ export default function RootLayout({
               }
             }
           `}</style>
-
-        </ThemeProvider>
 
         <GoogleTagManager gtmId="GTM-TQHG3HB2" />
       </body>

@@ -5,6 +5,31 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
 
+const navItems = [
+  { name: 'Home', href: '/' },
+  { name: 'Services', href: '/services', hasDropdown: true },
+  { name: 'Pricing', href: '/pricing/video-editing', hasPricingDropdown: true },
+  { name: 'Growth AI', href: '/agents' },
+  { name: 'Showcase', href: '/showcase' },
+  { name: 'Blog', href: '/blog' },
+  { name: 'About Us', href: '/about' },
+  { name: 'Contact', href: '/contact' },
+];
+
+const serviceItems = [
+  { name: 'Social Media, SEO & Ads', href: '/services/digital-marketing' },
+  { name: 'Video Editing Showcase', href: '/showcase/video-editing' },
+  { name: 'Web Development', href: '/services/web-development' },
+  { name: 'Mobile App Development', href: '/services/mobile-development' },
+  { name: 'Custom Software Development', href: '/services/custom-software-development' },
+];
+
+const pricingItems = [
+  { name: 'Video Editing', href: '/pricing/video-editing' },
+  { name: 'Social Media Marketing', href: '/pricing/social-media-marketing' },
+  { name: 'Website & Software Development', href: '/pricing/web-development' },
+];
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
@@ -12,6 +37,7 @@ export default function Navbar() {
   const [openedByClick, setOpenedByClick] = useState(false);
   const [pricingOpenedByClick, setPricingOpenedByClick] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const isScrolledRef = useRef(false);
   const particleFieldRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const pricingDropdownRef = useRef<HTMLDivElement>(null);
@@ -19,33 +45,36 @@ export default function Navbar() {
   // Handle scroll effect for navbar
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      const nextScrolled = window.scrollY > 50;
+      if (isScrolledRef.current === nextScrolled) return;
+
+      isScrolledRef.current = nextScrolled;
+      setScrolled(nextScrolled);
     };
     
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
   
   // Close dropdown when clicking outside
   useEffect(() => {
+    if (!isServicesOpen && !isPricingOpen) return;
+
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      const target = event.target as Node;
+      if (isServicesOpen && dropdownRef.current && !dropdownRef.current.contains(target)) {
         setIsServicesOpen(false);
         setOpenedByClick(false);
       }
-      if (pricingDropdownRef.current && !pricingDropdownRef.current.contains(event.target as Node)) {
+      if (isPricingOpen && pricingDropdownRef.current && !pricingDropdownRef.current.contains(target)) {
         setIsPricingOpen(false);
         setPricingOpenedByClick(false);
       }
     };
     
-    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('mousedown', handleClickOutside, { passive: true });
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+  }, [isServicesOpen, isPricingOpen]);
   
   // Keep the lightweight particle parallax in CSS instead of creating a WebGL renderer.
   useEffect(() => {
@@ -74,31 +103,6 @@ export default function Navbar() {
     };
   }, []);
 
-  const navItems = [
-    { name: 'Home', href: '/' },
-    { name: 'Services', href: '/services', hasDropdown: true },
-    { name: 'Pricing', href: '/pricing/video-editing', hasPricingDropdown: true },
-    { name: 'Growth AI', href: '/agents' },
-    { name: 'Showcase', href: '/showcase' },
-    { name: 'Blog', href: '/blog' },
-    { name: 'About Us', href: '/about' },
-    { name: 'Contact', href: '/contact' },
-  ];
-
-  const serviceItems = [
-    { name: 'Social Media, SEO & Ads', href: '/services/digital-marketing' },
-    { name: 'Video Editing Showcase', href: '/showcase/video-editing' },
-    { name: 'Web Development', href: '/services/web-development' },
-    { name: 'Mobile App Development', href: '/services/mobile-development' },
-    { name: 'Custom Software Development', href: '/services/custom-software-development' },
-  ];
-
-  const pricingItems = [
-    { name: 'Video Editing', href: '/pricing/video-editing' },
-    { name: 'Social Media Marketing', href: '/pricing/social-media-marketing' },
-    { name: 'Website & Software Development', href: '/pricing/web-development' },
-  ];
-
   const handleArrowClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     setIsServicesOpen(!isServicesOpen);
@@ -112,23 +116,23 @@ export default function Navbar() {
   };
 
   const handleServiceHover = () => {
-    setIsServicesOpen(true);
-    setOpenedByClick(false);
+    if (!isServicesOpen) setIsServicesOpen(true);
+    if (openedByClick) setOpenedByClick(false);
   };
 
   const handleServiceLeave = () => {
-    if (!openedByClick) {
+    if (isServicesOpen && !openedByClick) {
       setIsServicesOpen(false);
     }
   };
 
   const handlePricingHover = () => {
-    setIsPricingOpen(true);
-    setPricingOpenedByClick(false);
+    if (!isPricingOpen) setIsPricingOpen(true);
+    if (pricingOpenedByClick) setPricingOpenedByClick(false);
   };
 
   const handlePricingLeave = () => {
-    if (!pricingOpenedByClick) {
+    if (isPricingOpen && !pricingOpenedByClick) {
       setIsPricingOpen(false);
     }
   };
@@ -289,7 +293,7 @@ export default function Navbar() {
           {/* Mobile Menu Button */}
           <button
             className="lg:hidden inline-flex h-11 w-11 shrink-0 items-center justify-center text-white z-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300 focus-visible:outline-offset-2"
-            onClick={() => setIsOpen(!isOpen)}
+            onClick={() => setIsOpen((open) => !open)}
             aria-label="Toggle mobile menu"
             aria-expanded={isOpen}
             aria-controls="mobile-navigation"
