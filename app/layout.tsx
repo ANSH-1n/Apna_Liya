@@ -7,9 +7,7 @@ import Script from 'next/script';
 import { ThemeProvider } from '../context/ThemeContext';
 import OpenAIAdsTracking from '../components/OpenAIAdsTracking';
 import Navbar from '../components/Navbar';
-import { ToastContainer } from 'react-toastify';
 import { CANONICAL_ORIGIN } from '@/lib/canonical';
-import 'react-toastify/dist/ReactToastify.css';
 
 const siteUrl = 'https://www.snipercoders.in/';
 const structuredData = {
@@ -229,17 +227,6 @@ export default function RootLayout({
             }
           `}</style>
 
-          <ToastContainer
-            position="top-right"
-            autoClose={3000}
-            hideProgressBar={false}
-            newestOnTop={false}
-            closeOnClick
-            pauseOnFocusLoss
-            draggable
-            pauseOnHover
-            theme="colored"
-          />
         </ThemeProvider>
 
         <GoogleTagManager gtmId="GTM-TQHG3HB2" />

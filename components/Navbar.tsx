@@ -147,7 +147,7 @@ export default function Navbar() {
           <div className="flex items-center z-500">
             <Link href="/" className="flex items-center">
               <Image 
-                src="/images/logo_sniper.ico" 
+                src="/images/logo_sniper-navbar.png"
                 alt="SniperCoders Technologies" 
                 width={45} 
                 height={45} 
