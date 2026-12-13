@@ -10,7 +10,7 @@ const navItems = [
   { name: 'Services', href: '/services', hasDropdown: true },
   { name: 'Pricing', href: '/pricing/video-editing', hasPricingDropdown: true },
   { name: 'Growth AI', href: '/agents' },
-  { name: 'Showcase', href: '/showcase' },
+  { name: 'Showcase', href: '/showcase', hasShowcaseDropdown: true },
   { name: 'Blog', href: '/blog' },
   { name: 'About Us', href: '/about' },
   { name: 'Contact', href: '/contact' },
@@ -30,17 +30,25 @@ const pricingItems = [
   { name: 'Website & Software Development', href: '/pricing/web-development' },
 ];
 
+const showcaseItems = [
+  { name: 'Website Portfolio', href: '/showcase/websites' },
+  { name: 'Video Editing Portfolio', href: '/showcase/video-editing' },
+];
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [isPricingOpen, setIsPricingOpen] = useState(false);
+  const [isShowcaseOpen, setIsShowcaseOpen] = useState(false);
   const [openedByClick, setOpenedByClick] = useState(false);
   const [pricingOpenedByClick, setPricingOpenedByClick] = useState(false);
+  const [showcaseOpenedByClick, setShowcaseOpenedByClick] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const isScrolledRef = useRef(false);
   const particleFieldRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const pricingDropdownRef = useRef<HTMLDivElement>(null);
+  const showcaseDropdownRef = useRef<HTMLDivElement>(null);
   
   // Handle scroll effect for navbar
   useEffect(() => {
@@ -58,7 +66,7 @@ export default function Navbar() {
   
   // Close dropdown when clicking outside
   useEffect(() => {
-    if (!isServicesOpen && !isPricingOpen) return;
+    if (!isServicesOpen && !isPricingOpen && !isShowcaseOpen) return;
 
     const handleClickOutside = (event: MouseEvent) => {
       const target = event.target as Node;
@@ -70,11 +78,15 @@ export default function Navbar() {
         setIsPricingOpen(false);
         setPricingOpenedByClick(false);
       }
+      if (isShowcaseOpen && showcaseDropdownRef.current && !showcaseDropdownRef.current.contains(target)) {
+        setIsShowcaseOpen(false);
+        setShowcaseOpenedByClick(false);
+      }
     };
     
     document.addEventListener('mousedown', handleClickOutside, { passive: true });
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [isServicesOpen, isPricingOpen]);
+  }, [isServicesOpen, isPricingOpen, isShowcaseOpen]);
   
   // Keep the lightweight particle parallax in CSS instead of creating a WebGL renderer.
   useEffect(() => {
@@ -115,6 +127,12 @@ export default function Navbar() {
     setPricingOpenedByClick(!isPricingOpen);
   };
 
+  const handleShowcaseArrowClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setIsShowcaseOpen(!isShowcaseOpen);
+    setShowcaseOpenedByClick(!isShowcaseOpen);
+  };
+
   const handleServiceHover = () => {
     if (!isServicesOpen) setIsServicesOpen(true);
     if (openedByClick) setOpenedByClick(false);
@@ -134,6 +152,17 @@ export default function Navbar() {
   const handlePricingLeave = () => {
     if (isPricingOpen && !pricingOpenedByClick) {
       setIsPricingOpen(false);
+    }
+  };
+
+  const handleShowcaseHover = () => {
+    if (!isShowcaseOpen) setIsShowcaseOpen(true);
+    if (showcaseOpenedByClick) setShowcaseOpenedByClick(false);
+  };
+
+  const handleShowcaseLeave = () => {
+    if (isShowcaseOpen && !showcaseOpenedByClick) {
+      setIsShowcaseOpen(false);
     }
   };
 
@@ -167,7 +196,9 @@ export default function Navbar() {
               <div
                 key={item.name}
                 className="relative"
-                ref={item.hasDropdown ? dropdownRef : item.hasPricingDropdown ? pricingDropdownRef : undefined}
+                ref={item.hasDropdown ? dropdownRef : item.hasPricingDropdown ? pricingDropdownRef : item.hasShowcaseDropdown ? showcaseDropdownRef : undefined}
+                onMouseEnter={item.hasShowcaseDropdown ? handleShowcaseHover : undefined}
+                onMouseLeave={item.hasShowcaseDropdown ? handleShowcaseLeave : undefined}
               >
                 <div className="flex items-center group">
                   <Link
@@ -222,6 +253,29 @@ export default function Navbar() {
                         viewBox="0 0 20 20"
                         fill="currentColor"
                         style={{ transform: isPricingOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.3s ease' }}
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </button>
+                  )}
+                  {item.hasShowcaseDropdown && (
+                    <button
+                      onClick={handleShowcaseArrowClick}
+                      className="text-white hover:text-teal-300 transition-all ml-1 focus:outline-none"
+                      aria-label="Toggle showcase dropdown"
+                      aria-expanded={isShowcaseOpen}
+                      aria-controls="desktop-showcase-dropdown"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="h-5 w-5"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                        style={{ transform: isShowcaseOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.3s ease' }}
                       >
                         <path
                           fillRule="evenodd"
@@ -286,6 +340,31 @@ export default function Navbar() {
                       ))}
                     </div>
                 )}
+                {item.hasShowcaseDropdown && (
+                  <div
+                    id="desktop-showcase-dropdown"
+                    aria-hidden={!isShowcaseOpen}
+                    inert={!isShowcaseOpen}
+                    data-open={isShowcaseOpen}
+                    className="navbar-desktop-dropdown absolute left-0 mt-2 w-64 rounded-lg shadow-xl py-2 z-30 bg-black/80 backdrop-blur-lg border border-teal-900/30"
+                  >
+                    {showcaseItems.map((showcase) => (
+                      <div key={showcase.name} className="relative group">
+                        <Link
+                          href={showcase.href}
+                          className="block px-4 py-3 text-white hover:bg-teal-900/50 transition-all relative overflow-hidden"
+                          onClick={() => {
+                            setIsShowcaseOpen(false);
+                            setShowcaseOpenedByClick(false);
+                          }}
+                        >
+                          <span className="relative z-10">{showcase.name}</span>
+                          <span className="absolute inset-0 w-0 bg-teal-800/40 group-hover:w-full transition-all duration-300 -z-0"></span>
+                        </Link>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -328,7 +407,7 @@ export default function Navbar() {
                 <ul className="flex flex-col space-y-1">
                   {navItems.map((item) => (
                     <li key={item.name} className="border-b border-gray-800/50 last:border-0">
-                      {item.hasDropdown || item.hasPricingDropdown ? (
+                      {item.hasDropdown || item.hasPricingDropdown || item.hasShowcaseDropdown ? (
                         <>
                           <div className="flex justify-between items-center">
                             <Link
@@ -347,11 +426,15 @@ export default function Navbar() {
                                 if (item.hasPricingDropdown) {
                                   setIsPricingOpen(!isPricingOpen);
                                 }
+                                if (item.hasShowcaseDropdown) {
+                                  setIsShowcaseOpen(!isShowcaseOpen);
+                                  setShowcaseOpenedByClick(!isShowcaseOpen);
+                                }
                               }}
                               className="inline-flex h-11 w-11 shrink-0 items-center justify-center text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300 focus-visible:outline-offset-2"
-                              aria-label={item.hasDropdown ? 'Toggle services submenu' : 'Toggle pricing submenu'}
-                              aria-expanded={item.hasDropdown ? isServicesOpen : isPricingOpen}
-                              aria-controls={item.hasDropdown ? 'mobile-services-dropdown' : 'mobile-pricing-dropdown'}
+                              aria-label={item.hasDropdown ? 'Toggle services submenu' : item.hasPricingDropdown ? 'Toggle pricing submenu' : 'Toggle showcase submenu'}
+                              aria-expanded={item.hasDropdown ? isServicesOpen : item.hasPricingDropdown ? isPricingOpen : isShowcaseOpen}
+                              aria-controls={item.hasDropdown ? 'mobile-services-dropdown' : item.hasPricingDropdown ? 'mobile-pricing-dropdown' : 'mobile-showcase-dropdown'}
                             >
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -360,7 +443,7 @@ export default function Navbar() {
                                 fill="currentColor"
                                 style={{
                                   transform:
-                                    (item.hasDropdown && isServicesOpen) || (item.hasPricingDropdown && isPricingOpen)
+                                    (item.hasDropdown && isServicesOpen) || (item.hasPricingDropdown && isPricingOpen) || (item.hasShowcaseDropdown && isShowcaseOpen)
                                       ? 'rotate(180deg)'
                                       : 'rotate(0deg)',
                                   transition: 'transform 0.3s ease',
@@ -421,6 +504,32 @@ export default function Navbar() {
                                     {pricing.name}
                                   </Link>
                                 ))}
+                                </div>
+                              </div>
+                            )}
+                            {item.hasShowcaseDropdown && (
+                              <div
+                                id="mobile-showcase-dropdown"
+                                aria-hidden={!isShowcaseOpen}
+                                inert={!isShowcaseOpen}
+                                data-open={isShowcaseOpen}
+                                className="navbar-mobile-submenu bg-teal-900/20 rounded-md mb-2"
+                              >
+                                <div className="navbar-mobile-submenu-inner">
+                                  {showcaseItems.map((showcase) => (
+                                    <Link
+                                      key={showcase.name}
+                                      href={showcase.href}
+                                      className="block py-3 px-4 text-sm text-white hover:bg-teal-800/30 transition-all"
+                                      onClick={() => {
+                                        setIsOpen(false);
+                                        setIsShowcaseOpen(false);
+                                        setShowcaseOpenedByClick(false);
+                                      }}
+                                    >
+                                      {showcase.name}
+                                    </Link>
+                                  ))}
                                 </div>
                               </div>
                             )}
