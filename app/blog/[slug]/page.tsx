@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   try {
     const { article } = await getPublishedBlogArticle(slug)
     if (!article) return { title: 'Article Not Found | SniperCoders', robots: { index: false, follow: false } }
-    const title = article.seoTitle || article.title
+    const title = (article.seoTitle || article.title).replace(/(?:\s*\|\s*SniperCoders)+\s*$/i, '').trim()
     const description = article.metaDescription || article.excerpt
     const canonical = canonicalUrl(`/blog/${article.slug}`)
     const url = canonical

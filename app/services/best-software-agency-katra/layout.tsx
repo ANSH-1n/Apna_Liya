@@ -1,39 +1,20 @@
-// FILE PATH: app/services/best-software-agency-katra/layout.tsx
+import type { Metadata } from 'next';
+import { canonicalUrl } from '@/lib/canonical';
 
-import type { Metadata } from 'next'
+const path = '/services/best-software-agency-katra';
+const title = 'Digital Growth Services for Katra Businesses | SniperCoders';
+const description = 'Booking-friendly websites, social media, video content, digital advertising and local search support for Katra businesses. SniperCoders has completed social and website projects for Katra clients.';
 
 export const metadata: Metadata = {
-  title: 'Best Software Agency in Katra | SniperCoders',
-  description: 'SniperCoders is the best software agency in Katra, J&K. Website development, mobile apps & digital marketing for Katra hotels, yatra operators, dhaba owners, taxi services & all Katra businesses. Free consultation.',
-  keywords: [
-    'best software agency in katra',
-    'web development company katra',
-    'IT company katra jammu kashmir',
-    'digital marketing katra',
-    'website development katra',
-    'mobile app development katra',
-    'vaishno devi yatra booking website',
-    'hotel website development katra',
-    'best software company katra reasi',
-    'tour operator website katra',
-    'taxi service website katra',
-    'katra business website development',
-  ],
-  openGraph: {
-    title: 'Best Software Agency in Katra | SniperCoders',
-    description: 'Professional websites, apps & digital marketing for Katra hotels, yatra operators, taxi services & all businesses. Reach pilgrims before they arrive in Katra.',
-    url: 'https://snipercoders.in/services/best-software-agency-katra',
-    siteName: 'SniperCoders',
-    locale: 'en_IN',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Best Software Agency in Katra | SniperCoders',
-    description: 'Websites, apps & digital marketing for Katra yatra & tourism businesses.',
-  },
-}
+  title: { absolute: title },
+  description,
+  keywords: ['digital marketing Katra', 'social media marketing Katra', 'website development Katra', 'hotel website Katra', 'video editing Katra', 'local SEO Katra'],
+  alternates: { canonical: canonicalUrl(path) },
+  robots: { index: true, follow: true },
+  openGraph: { type: 'website', url: canonicalUrl(path), title, description, siteName: 'SniperCoders', locale: 'en_IN' },
+  twitter: { card: 'summary', title, description },
+};
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>
+  return <>{children}</>;
 }

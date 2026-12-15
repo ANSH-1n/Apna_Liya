@@ -1,36 +1,20 @@
-// FILE PATH: app/services/best-software-agency-jammu/layout.tsx
+import type { Metadata } from 'next';
+import { canonicalUrl } from '@/lib/canonical';
 
-import type { Metadata } from 'next'
+const path = '/services/best-software-agency-jammu';
+const title = 'Digital Growth Agency in Jammu | SniperCoders';
+const description = 'Social media marketing, website development, video content, digital advertising and local SEO for businesses in Jammu. SniperCoders has completed social and website projects for Jammu clients.';
 
 export const metadata: Metadata = {
-  title: 'Best Software Agency in Jammu | SniperCoders',
-  description: 'SniperCoders is the best software agency in Jammu. Website development, app development, SEO & digital marketing for hotels, yatra operators, restaurants & all Jammu businesses.',
-  keywords: [
-    'best software agency in jammu',
-    'web development company jammu',
-    'IT company jammu',
-    'digital marketing agency jammu',
-    'website development jammu',
-    'mobile app development jammu',
-    'best IT company in jammu kashmir',
-    'vaishno devi tour operator website',
-    'software company jammu',
-  ],
-  openGraph: {
-    title: 'Best Software Agency in Jammu | SniperCoders',
-    description: 'Websites, apps & digital marketing for Jammu hotels, yatra operators, restaurants & businesses. Get found on Google.',
-    url: 'https://snipercoders.in/services/best-software-agency-jammu',
-    siteName: 'SniperCoders',
-    locale: 'en_IN',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Best Software Agency in Jammu | SniperCoders',
-    description: 'Website development, apps & digital marketing for Jammu businesses.',
-  },
-}
+  title: { absolute: title },
+  description,
+  keywords: ['digital marketing agency Jammu', 'social media marketing Jammu', 'website development Jammu', 'video editing Jammu', 'local SEO Jammu', 'Google Business Profile optimisation Jammu'],
+  alternates: { canonical: canonicalUrl(path) },
+  robots: { index: true, follow: true },
+  openGraph: { type: 'website', url: canonicalUrl(path), title, description, siteName: 'SniperCoders', locale: 'en_IN' },
+  twitter: { card: 'summary', title, description },
+};
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>
+  return <>{children}</>;
 }

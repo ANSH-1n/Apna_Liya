@@ -41,7 +41,14 @@ function addContextualLinks(html: string, slug: string) {
 }
 
 export default function ArticleBody({ html, slug }: { html: string; slug: string }) {
-  const safeHtml = sanitizeBlogHtml(html)
+  const safeHtml = sanitizeBlogHtml(html).replace(
+    /<h([1-3])\b([^>]*)>([\s\S]*?)<\/h\1>/gi,
+    (whole: string, level: string, _attributes: string, inner: string) => {
+      const text = inner.replace(/<[^>]*>/g, '').replace(/&nbsp;|&#160;|&#xA0;/gi, ' ').trim()
+      if (!text || (slug === 'what-does-a-social-media-marketing-agency-do' && level === '1')) return ''
+      return whole
+    },
+  )
   const headings = getArticleHeadings(safeHtml)
   const linkedHtml = addContextualLinks(safeHtml, slug)
   let headingIndex = 0

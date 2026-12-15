@@ -15,6 +15,7 @@ type LocationEntry = {
   city: string
   slug: string
   blurb: string
+  href?: string
 }
 
 const locations: LocationEntry[] = [
@@ -51,18 +52,21 @@ const locations: LocationEntry[] = [
   {
     city: 'Jammu',
     slug: 'best-software-agency-jammu',
+    href: '/services/best-software-agency-jammu',
     blurb:
       'We work with tourism operators, local retailers, and service businesses across Jammu who are getting online for the first time — simple, mobile-first websites built to bring in local enquiries.',
   },
   {
     city: 'Kashmir',
     slug: 'best-software-agency-kashmir',
+    href: '/services/best-software-agency-kashmir',
     blurb:
       "Handicraft exporters, tourism businesses, and local brands across the Kashmir valley come to us to build a digital storefront that reaches buyers well beyond the region's borders.",
   },
   {
     city: 'Katra',
     slug: 'best-software-agency-katra',
+    href: '/services/best-software-agency-katra',
     blurb:
       'As the base for Vaishno Devi pilgrimage traffic, Katra businesses — hotels, travel operators, local services — need booking-friendly, high-traffic-ready websites, which is where most of our work here goes.',
   },
@@ -81,6 +85,7 @@ const locations: LocationEntry[] = [
   {
     city: 'Udhampur',
     slug: 'best-software-agency-udhampur',
+    href: '/services/best-software-agency-udhampur',
     blurb:
       'A regional trade and logistics hub where we help local businesses build their first real online presence — websites and basic digital marketing to reach customers outside word-of-mouth.',
   },
@@ -104,10 +109,10 @@ export default function LocationsPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {locations.map((loc) => {
-            const card = <><h2 className="text-xl font-semibold text-cyan-300 mb-2">{loc.city === 'Bangalore' ? 'Social Media Marketing in Bangalore' : `Software Agency in ${loc.city}`}</h2><p className="text-gray-300 text-sm leading-relaxed">{loc.blurb}</p></>
+            const card = <><h2 className="text-xl font-semibold text-cyan-300 mb-2">{loc.city === 'Bangalore' ? 'Social Media Marketing in Bangalore' : loc.href ? `Digital Growth Services in ${loc.city}` : `Software Agency in ${loc.city}`}</h2><p className="text-gray-300 text-sm leading-relaxed">{loc.blurb}</p></>
             const className = 'block p-6 rounded-xl border border-white/10 bg-white/5'
-            return loc.city === 'Bangalore' ? (
-              <Link key={loc.slug} href="/social-media-marketing-agency-bangalore" className={`${className} hover:bg-white/10 hover:border-cyan-300/40 transition-all`}>{card}</Link>
+            return loc.city === 'Bangalore' || loc.href ? (
+              <Link key={loc.slug} href={loc.href ?? '/social-media-marketing-agency-bangalore'} className={`${className} hover:bg-white/10 hover:border-cyan-300/40 transition-all`}>{card}</Link>
             ) : (
               <article key={loc.slug} className={className}>{card}</article>
             )

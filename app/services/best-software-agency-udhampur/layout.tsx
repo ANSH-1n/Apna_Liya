@@ -1,35 +1,20 @@
-// FILE PATH: app/services/best-software-agency-udhampur/layout.tsx
+import type { Metadata } from 'next';
+import { canonicalUrl } from '@/lib/canonical';
 
-import type { Metadata } from 'next'
+const path = '/services/best-software-agency-udhampur';
+const title = 'Digital Growth Agency in Udhampur | SniperCoders';
+const description = 'Website development, social media marketing, video content, digital advertising and local SEO for Udhampur businesses. SniperCoders has completed social and website projects for Udhampur clients.';
 
 export const metadata: Metadata = {
-  title: 'Best Software Agency in Udhampur | SniperCoders',
-  description: 'SniperCoders is the best software agency in Udhampur, J&K. Professional websites, mobile apps & digital marketing for all Udhampur businesses. Affordable pricing. Free consultation.',
-  keywords: [
-    'best software agency in udhampur',
-    'web development company udhampur',
-    'IT company udhampur',
-    'digital marketing udhampur',
-    'website development udhampur',
-    'mobile app development udhampur',
-    'software company jammu kashmir',
-    'best IT company udhampur jk',
-  ],
-  openGraph: {
-    title: 'Best Software Agency in Udhampur | SniperCoders',
-    description: 'Professional websites, mobile apps & digital marketing for Udhampur businesses. Fast delivery. Affordable pricing.',
-    url: 'https://snipercoders.in/services/best-software-agency-udhampur',
-    siteName: 'SniperCoders',
-    locale: 'en_IN',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Best Software Agency in Udhampur | SniperCoders',
-    description: 'Websites, apps & digital marketing for Udhampur businesses.',
-  },
-}
+  title: { absolute: title },
+  description,
+  keywords: ['digital marketing Udhampur', 'social media marketing Udhampur', 'website development Udhampur', 'video editing Udhampur', 'local SEO Udhampur', 'custom software Udhampur'],
+  alternates: { canonical: canonicalUrl(path) },
+  robots: { index: true, follow: true },
+  openGraph: { type: 'website', url: canonicalUrl(path), title, description, siteName: 'SniperCoders', locale: 'en_IN' },
+  twitter: { card: 'summary', title, description },
+};
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>
+  return <>{children}</>;
 }

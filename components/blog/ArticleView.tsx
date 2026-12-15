@@ -50,6 +50,9 @@ function getRelatedArticles(article: BlogArticle, articles: BlogArticle[]) {
 }
 
 export function ArticleJsonLd({ article }: { article: BlogArticle }) {
+  const author = article.author.trim().toLocaleLowerCase() === 'snipercoders'
+    ? { '@type': 'Organization', name: 'SniperCoders', url: `${CANONICAL_ORIGIN}/` }
+    : { '@type': 'Person', name: article.author }
   const data = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -59,7 +62,7 @@ export function ArticleJsonLd({ article }: { article: BlogArticle }) {
     mainEntityOfPage: shareUrl(article),
     datePublished: article.publishedAt,
     dateModified: article.updatedAt,
-    author: { '@type': 'Person', name: article.author },
+    author,
     publisher: { '@type': 'Organization', name: 'SniperCoders', url: `${CANONICAL_ORIGIN}/` },
     articleSection: article.category,
     keywords: [article.focusKeyword, ...article.secondaryKeywords, ...article.tags].filter(Boolean).join(', '),

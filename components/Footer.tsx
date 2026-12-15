@@ -125,10 +125,6 @@
 //             <ul className="space-y-3">
 //               {[
 //                 { label: "Bangalore", href: "/services/best-software-agency-bangalore" },
-//                 { label: "Chandigarh", href: "/services/best-software-agency-chandigarh" },
-//                 { label: "Chennai", href: "/services/best-software-agency-chennai" },
-//                 { label: "Delhi", href: "/services/best-software-agency-delhi" },
-//                 { label: "Hyderabad", href: "/services/best-software-agency-hyderabad" },
 //                 { label: "Jammu", href: "/services/best-software-agency-jammu" },
 //               ].map((item, i) => (
 //                 <motion.li key={i} whileHover={{ x: 8 }} transition={{ duration: 0.3 }}>
@@ -151,8 +147,6 @@
 //               {[
 //                 { label: "Kashmir", href: "/services/best-software-agency-kashmir" },
 //                 { label: "Katra", href: "/services/best-software-agency-katra" },
-//                 { label: "Mumbai", href: "/services/best-software-agency-mumbai" },
-//                 { label: "Pune", href: "/services/best-software-agency-pune" },
 //                 { label: "Udhampur", href: "/services/best-software-agency-udhampur" },
 //               ].map((item, i) => (
 //                 <motion.li key={i} whileHover={{ x: 8 }} transition={{ duration: 0.3 }}>

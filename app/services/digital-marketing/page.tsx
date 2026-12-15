@@ -117,6 +117,10 @@ export default function DigitalMarketingPage() {
         { href: '/pricing/social-media-marketing', label: 'Social media marketing packages' },
         { href: '/pricing/video-editing', label: 'Video editing services and pricing' },
         { href: '/services/web-development', label: 'Website development services' },
+        { href: '/services/best-software-agency-jammu', label: 'Digital marketing services in Jammu' },
+        { href: '/services/best-software-agency-kashmir', label: 'Digital marketing services in Kashmir' },
+        { href: '/services/best-software-agency-katra', label: 'Digital marketing services in Katra' },
+        { href: '/services/best-software-agency-udhampur', label: 'Digital marketing services in Udhampur' },
       ]} />
       <RelatedArticles heading="Articles on digital marketing and content growth" terms={['social media marketing', 'digital marketing', 'SEO', 'Meta Ads', 'Google Ads', 'content strategy']} />
       <Footer />
