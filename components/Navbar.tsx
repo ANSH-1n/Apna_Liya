@@ -46,6 +46,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const isScrolledRef = useRef(false);
   const particleFieldRef = useRef<HTMLDivElement>(null);
+  const mobileNavigationRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const pricingDropdownRef = useRef<HTMLDivElement>(null);
   const showcaseDropdownRef = useRef<HTMLDivElement>(null);
@@ -70,6 +71,9 @@ export default function Navbar() {
 
     const handleClickOutside = (event: MouseEvent) => {
       const target = event.target as Node;
+      // Dropdown state is shared with the mobile menu. A tap inside a mobile
+      // submenu must not be treated as an outside click on the desktop menu.
+      if (mobileNavigationRef.current?.contains(target)) return;
       if (isServicesOpen && dropdownRef.current && !dropdownRef.current.contains(target)) {
         setIsServicesOpen(false);
         setOpenedByClick(false);
@@ -396,6 +400,7 @@ export default function Navbar() {
         
         {/* Mobile Navigation */}
             <div
+              ref={mobileNavigationRef}
               id="mobile-navigation"
               aria-hidden={!isOpen}
               inert={!isOpen}
